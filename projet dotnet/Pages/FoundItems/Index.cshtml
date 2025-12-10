@@ -1,0 +1,46 @@
+﻿@page
+@model projet_dotnet.Pages.FoundItems.FoundItemsIndexModel
+
+<h2>Objets Trouvés</h2>
+
+<a class="btn btn-primary mb-3" asp-page="/FoundItems/Create">Ajouter un objet trouvé</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Titre</th>
+            <th>Lieu</th>
+            <th>Date trouvée</th>
+            <th>Statut</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.FoundItems)
+        {
+            <tr>
+                <td>@item.Title</td>
+                <td>@item.Location</td>
+                <td>@item.FoundDate.ToString("yyyy-MM-dd")</td>
+                <td>@item.Status</td>
+                <td>
+                    <a class="btn btn-sm btn-primary" asp-page="/FoundItems/Details" asp-route-id="@item.FoundItemID">Détails</a>
+                    <a class="btn btn-sm btn-warning" asp-page="/FoundItems/Edit" asp-route-id="@item.FoundItemID">Modifier</a>
+                    <a class="btn btn-sm btn-danger" asp-page="/FoundItems/Delete" asp-route-id="@item.FoundItemID">Supprimer</a>
+
+                    <form method="post" asp-page="/FoundItems/ChangeStatus" class="d-inline">
+                        <input type="hidden" name="id" value="@item.FoundItemID" />
+                        <select name="status" class="form-select d-inline-block" style="width:auto; display:inline-block;">
+                            <option value="Disponible" selected>Disponible</option>
+                            <option value="EnDemande">EnDemande</option>
+                            <option value="Rendu">Rendu</option>
+                        </select>
+                        <button class="btn btn-sm btn-outline-secondary" type="submit">Changer</button>
+                    </form>
+
+                    <a class="btn btn-sm btn-success" asp-page="/Cart/Add" asp-route-foundItemId="@item.FoundItemID">Ajouter au panier</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

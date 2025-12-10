@@ -1,0 +1,18 @@
+﻿@page
+@model projet_dotnet.Pages.FoundItems.FoundItemDetailsModel
+
+<h2>Détails de l'objet trouvé</h2>
+
+<p><strong>Titre :</strong> @Model.FoundItem.Title</p>
+<p><strong>Lieu :</strong> @Model.FoundItem.Location</p>
+<p><strong>Date trouvée :</strong> @Model.FoundItem.FoundDate.ToString("yyyy-MM-dd")</p>
+<p><strong>Description :</strong> @Model.FoundItem.Description</p>
+
+<hr />
+
+<a class="btn btn-primary" href="/FoundItems/Index">Retour</a>
+
+<!-- 🔥 AJOUT DU BOUTON PANIER -->
+<a class="btn btn-success" href="/Cart/Add?foundItemId=@Model.FoundItem.FoundItemID">
+    Ajouter au panier
+</a>

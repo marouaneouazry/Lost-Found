@@ -1,0 +1,41 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Accueil - Lost & Found";
+}
+
+<div class="container mt-4">
+
+    <div class="p-5 mb-4 bg-light rounded-3">
+        <div class="container-fluid py-5">
+            <h1 class="display-5 fw-bold">Bienvenue sur Lost & Found</h1>
+            <p class="col-md-8 fs-4">
+                Cette plateforme vous permet de déclarer des objets perdus, signaler des objets trouvés
+                et récupérer vos objets en toute simplicité.
+            </p>
+            <a href="/FoundItems/Index" class="btn btn-primary btn-lg">Objets Trouvés</a>
+            <a href="/LostItems/Index" class="btn btn-secondary btn-lg">Objets Perdus</a>
+            <a href="/Cart/Index" class="btn btn-success btn-lg">Mon Panier</a>
+        </div>
+    </div>
+
+    <h3 class="mt-5">Derniers objets trouvés</h3>
+
+    <div class="row">
+        @foreach (var item in Model.LastFoundItems)
+        {
+            <div class="col-md-4">
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5>@item.Title</h5>
+                        <p>@item.Location</p>
+                        <a class="btn btn-sm btn-primary" href="/FoundItems/Details?id=@item.FoundItemID">Détails</a>
+                        <a class="btn btn-sm btn-success" href="/Cart/Add?foundItemId=@item.FoundItemID">Ajouter au panier</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+

@@ -1,0 +1,12 @@
+@page "{id:int}"
+@model projet_dotnet.Pages.Admin.Users.DeleteModel
+
+<h2>Supprimer un utilisateur</h2>
+
+<div class="alert alert-warning">Voulez-vous vraiment supprimer l'utilisateur : <strong>@Model.User.FullName</strong> ?</div>
+
+<form method="post">
+    <input type="hidden" asp-for="User.UserID" />
+    <button class="btn btn-danger" type="submit">Supprimer</button>
+    <a class="btn btn-secondary" asp-page="/Admin/Users">Annuler</a>
+</form>

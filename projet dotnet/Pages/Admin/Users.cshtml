@@ -1,0 +1,31 @@
+﻿@page
+@model projet_dotnet.Pages.Admin.UsersModel
+
+<h2>Gestion des Utilisateurs</h2>
+
+<a class="btn btn-primary mb-3" asp-page="/Admin/Users/Create">Ajouter un utilisateur</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Email</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var u in Model.Users)
+        {
+            <tr>
+                <td>@u.UserID</td>
+                <td>@u.FullName</td>
+                <td>@u.Email</td>
+                <td>
+                    <a class="btn btn-sm btn-secondary" asp-page="/Admin/Users/Edit" asp-route-id="@u.UserID">Modifier</a>
+                    <a class="btn btn-sm btn-danger" asp-page="/Admin/Users/Delete" asp-route-id="@u.UserID">Supprimer</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

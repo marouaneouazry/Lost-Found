@@ -1,0 +1,36 @@
+﻿@page
+@model CartIndexModel
+@{
+    ViewData["Title"] = "Votre Panier";
+}
+
+<h2>Votre Panier</h2>
+
+@if (Model.Items.Count == 0)
+{
+    <p>Votre panier est vide.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr><th>#</th><th>Titre</th><th>Lieu</th><th>Date trouvée</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var it in Model.Items)
+            {
+                <tr>
+                    <td>@it.CartItemID</td>
+                    <td>@it.Title</td>
+                    <td>@it.Location</td>
+                    <td>@it.FoundDate.ToString("yyyy-MM-dd")</td>
+                    <td>
+                        <a class="btn btn-sm btn-danger" asp-page="/Cart/Index" asp-route-removeId="@it.CartItemID">Retirer</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <a class="btn btn-success" href="/Cart/Confirm">Confirmer la récupération</a>
+}

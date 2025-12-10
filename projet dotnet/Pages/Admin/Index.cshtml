@@ -1,0 +1,32 @@
+﻿@page
+@model projet_dotnet.Pages.Admin.IndexModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<h2>Dashboard Administrateur</h2>
+
+<div class="row mt-4">
+
+    <div class="col-md-4">
+        <div class="card bg-primary text-white mb-4">
+            <div class="card-body">Utilisateurs : @Model.UserCount</div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-success text-white mb-4">
+            <div class="card-body">Objets Trouvés : @Model.FoundCount</div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-warning text-white mb-4">
+            <div class="card-body">Objets Perdus : @Model.LostCount</div>
+        </div>
+    </div>
+
+</div>
+
+<a class="btn btn-outline-primary" asp-page="/Admin/Users">Gérer les Utilisateurs</a>
+<a class="btn btn-outline-danger" asp-page="/Admin/Requests">Demandes de Récupération</a>

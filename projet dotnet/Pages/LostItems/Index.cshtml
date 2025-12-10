@@ -1,0 +1,39 @@
+﻿@page
+@model projet_dotnet.Pages.LostItems.LostItemsIndexModel
+@{
+    ViewData["Title"] = "Objets Perdus";
+}
+<h2>Liste des Objets Perdus</h2>
+
+<a class="btn btn-primary" href="/LostItems/Create">Ajouter un objet perdu</a>
+<br />
+<br />
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Titre</th>
+            <th>Lieu</th>
+            <th>Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model.LostItems)
+        {
+            <tr>
+                <td>@item.LostItemID</td>
+                <td>@item.Title</td>
+                <td>@item.Location</td>
+                <td>@item.LostDate.ToString("yyyy-MM-dd")</td>
+                <td>
+                    <a class="btn btn-sm btn-primary" href="/LostItems/Edit?id=@item.LostItemID">Modifier</a>
+                    <a class="btn btn-sm btn-danger" href="/LostItems/Delete?id=@item.LostItemID">Supprimer</a>
+                    <a class="btn btn-sm btn-info" href="/LostItems/Details?id=@item.LostItemID">Détails</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

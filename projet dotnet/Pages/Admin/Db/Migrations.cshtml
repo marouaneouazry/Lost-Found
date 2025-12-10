@@ -1,0 +1,16 @@
+@page
+@model projet_dotnet.Pages.Admin.Db.MigrationsModel
+
+<h2>Exécuter les scripts SQL de migration</h2>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-info">@TempData["Message"]</div>
+}
+
+<p>Cette page exécute les scripts SQL présents dans le dossier <code>Database/</code> du projet.</p>
+
+<form method="post">
+    <button class="btn btn-primary" name="run" value="true" type="submit">Exécuter tous les scripts</button>
+    <a class="btn btn-secondary" asp-page="/Admin/Index">Retour</a>
+</form>
