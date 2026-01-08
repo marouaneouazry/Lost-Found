@@ -1,0 +1,53 @@
+# Ignore build outputs
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.dll
+*.exe
+*.pdb
+
+# Ignore Visual Studio files
+.vs/
+*.vspscc
+*.vssscc
+.builds
+*.pidb
+*.svclog
+*.scc
+
+# Ignore Entity Framework files
+*.edmx
+*.Designer.cs
+
+# Ignore logs
+logs/
+*.log
+
+# Ignore uploaded files (keep them local)
+wwwroot/uploads/
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.pdf
+
+# Ignore Node.js (if any)
+node_modules/
+npm-debug.log*
+
+# Ignore environment files
+.env
+.env.local
+.env.*.local
+
+# Ignore temporary files
+*.tmp
+*.temp
+*.swp
+*~
+
+# Ignore OS generated files
+.DS_Store
+Thumbs.db
