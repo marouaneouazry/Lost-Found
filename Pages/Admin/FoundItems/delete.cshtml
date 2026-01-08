@@ -1,0 +1,22 @@
+@page "{id:int}"
+@model projet_dotnet.Pages.Admin.FoundItems.DeleteModel
+@{
+    ViewData["Title"] = "Delete Found Item";
+}
+
+<h2>Delete Found Item</h2>
+
+<div>
+    <h4>Are you sure you want to delete this item?</h4>
+
+    <div><strong>Title:</strong> @Model.FoundItem.Title</div>
+    <div><strong>Description:</strong> @Model.FoundItem.Description</div>
+    <div><strong>User:</strong> @Model.FoundItem.UserId</div>
+    <div><strong>Date Found:</strong> @Model.FoundItem.FoundDate.ToShortDateString()</div>
+
+    <form method="post">
+        <input type="hidden" asp-for="FoundItem.FoundItemID" />
+        <button type="submit" class="btn btn-danger">Delete</button>
+        <a class="btn btn-secondary" asp-page="Index">Cancel</a>
+    </form>
+</div>

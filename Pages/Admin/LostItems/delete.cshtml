@@ -1,0 +1,30 @@
+@page "{id:int}"
+@model projet_dotnet.Pages.Admin.LostItems.DeleteModel
+@{
+    ViewData["Title"] = "Delete Lost Item";
+}
+
+<h2>Delete Lost Item</h2>
+
+<div>
+    <h4>Are you sure you want to delete this item?</h4>
+
+    <div>
+        <strong>Title:</strong> @Model.LostItem.Title
+    </div>
+    <div>
+        <strong>Description:</strong> @Model.LostItem.Description
+    </div>
+    <div>
+        <strong>User:</strong> @Model.LostItem.UserId
+    </div>
+    <div>
+        <strong>Date Lost:</strong> @Model.LostItem.LostDate.ToShortDateString()
+    </div>
+
+    <form method="post">
+        <input type="hidden" asp-for="LostItem.LostItemID" />
+        <button type="submit" class="btn btn-danger">Delete</button>
+        <a class="btn btn-secondary" asp-page="Index">Cancel</a>
+    </form>
+</div>

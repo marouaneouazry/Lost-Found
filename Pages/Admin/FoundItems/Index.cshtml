@@ -1,0 +1,53 @@
+@page
+@model projet_dotnet.Pages.Admin.FoundItems.IndexModel
+@{
+    ViewData["Title"] = "Found Items";
+}
+
+<h2>Found Items</h2>
+
+<a class="btn btn-primary mb-3" asp-page="Create">Add New Found Item</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>User</th>
+            <th>Date Found</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.FoundItems)
+{
+        <tr>
+            <td>@item.Title</td>
+            <td>@item.Description</td>
+            <td>@item.User?.FullName</td>
+            <td>@item.FoundDate.ToShortDateString()</td>
+            <td class="d-flex gap-2">
+
+                <!-- ? PUBLIC DETAILS PAGE -->
+                <a class="btn btn-sm btn-info"
+                   asp-page="/FoundItems/Details"
+                   asp-route-id="@item.FoundItemID">
+                    Details
+                </a>
+
+                <a class="btn btn-sm btn-warning"
+                   asp-page="Edit"
+                   asp-route-id="@item.FoundItemID">
+                    Edit
+                </a>
+
+                <a class="btn btn-sm btn-danger"
+                   asp-page="Delete"
+                   asp-route-id="@item.FoundItemID">
+                    Delete
+                </a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

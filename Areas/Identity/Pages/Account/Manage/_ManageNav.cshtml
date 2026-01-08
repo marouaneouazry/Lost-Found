@@ -1,0 +1,63 @@
+@inject SignInManager<ApplicationUser> SignInManager
+@{
+    var hasExternalLogins = (await SignInManager.GetExternalAuthenticationSchemesAsync()).Any();
+}
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        <nav class="nav flex-column nav-pills">
+            <a class="nav-link @ManageNavPages.IndexNavClass(ViewContext) @(ManageNavPages.IndexNavClass(ViewContext) == "active" ? "active" : "")" id="profile" asp-page="./Index" data-translate="profile">
+                <i class="fas fa-user me-2"></i><span data-translate="profile">Profile</span>
+            </a>
+            <a class="nav-link @ManageNavPages.EmailNavClass(ViewContext) @(ManageNavPages.EmailNavClass(ViewContext) == "active" ? "active" : "")" id="email" asp-page="./Email" data-translate="email">
+                <i class="fas fa-envelope me-2"></i><span data-translate="email">Email</span>
+            </a>
+            <a class="nav-link @ManageNavPages.ChangePasswordNavClass(ViewContext) @(ManageNavPages.ChangePasswordNavClass(ViewContext) == "active" ? "active" : "")" id="change-password" asp-page="./ChangePassword" data-translate="password">
+                <i class="fas fa-lock me-2"></i><span data-translate="password">Password</span>
+            </a>
+            @if (hasExternalLogins)
+            {
+                <a id="external-login" class="nav-link @ManageNavPages.ExternalLoginsNavClass(ViewContext) @(ManageNavPages.ExternalLoginsNavClass(ViewContext) == "active" ? "active" : "")" asp-page="./ExternalLogins" data-translate="external-logins">
+                    <i class="fas fa-external-link-alt me-2"></i><span data-translate="external-logins">External logins</span>
+                </a>
+            }
+            <a class="nav-link @ManageNavPages.TwoFactorAuthenticationNavClass(ViewContext) @(ManageNavPages.TwoFactorAuthenticationNavClass(ViewContext) == "active" ? "active" : "")" id="two-factor" asp-page="./TwoFactorAuthentication" data-translate="two-factor-authentication">
+                <i class="fas fa-shield-alt me-2"></i><span data-translate="two-factor-authentication">Two-factor authentication</span>
+            </a>
+            <a class="nav-link @ManageNavPages.PersonalDataNavClass(ViewContext) @(ManageNavPages.PersonalDataNavClass(ViewContext) == "active" ? "active" : "")" id="personal-data" asp-page="./PersonalData" data-translate="personal-data">
+                <i class="fas fa-database me-2"></i><span data-translate="personal-data">Personal data</span>
+            </a>
+        </nav>
+    </div>
+</div>
+
+<style>
+.nav-pills .nav-link {
+    color: #6c757d;
+    border-radius: 10px;
+    margin-bottom: 5px;
+    padding: 12px 20px;
+    transition: all 0.3s ease;
+    border: none;
+    background: transparent;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+}
+
+.nav-pills .nav-link:hover {
+    background: rgba(0,123,255,0.1);
+    color: #007bff;
+    transform: translateX(5px);
+}
+
+.nav-pills .nav-link.active {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(0,123,255,0.3);
+}
+
+.nav-pills .nav-link i {
+    width: 20px;
+    text-align: center;
+}
+</style>

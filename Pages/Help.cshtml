@@ -1,0 +1,316 @@
+@page
+@model HelpModel
+@{
+    ViewData["Title"] = "Help";
+}
+
+<!-- HERO SECTION -->
+<section class="hero text-center text-white py-4">
+    <div class="container">
+        <h1 class="display-5 fw-bold" data-translate="help-title">Help Center</h1>
+        <p class="lead" data-translate="help-subtitle">Find answers to common questions about our Lost & Found system</p>
+    </div>
+</section>
+
+<!-- HELP CONTENT -->
+<div class="container my-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            
+            <!-- HOW IT WORKS SECTION -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-body p-4">
+                    <h3 class="card-title mb-4" data-translate="how-it-works">How It Works</h3>
+                    
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="timeline">
+                                <!-- Step 1 -->
+                                <div class="timeline-item">
+                                    <div class="timeline-marker bg-primary">
+                                        <span class="text-white fw-bold">1</span>
+                                    </div>
+                                    <div class="timeline-content">
+                                        <h5 data-translate="step1-title">Report Lost or Found Item</h5>
+                                        <p data-translate="step1-desc">If you lost something, report it with details. If you found something, report it to help return it to its owner.</p>
+                                        <div class="d-flex gap-2 mt-2">
+                                            <span class="badge bg-danger">🔍 Lost Items</span>
+                                            <span class="badge bg-success">🎁 Found Items</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Step 2 -->
+                                <div class="timeline-item">
+                                    <div class="timeline-marker bg-info">
+                                        <span class="text-white fw-bold">2</span>
+                                    </div>
+                                    <div class="timeline-content">
+                                        <h5 data-translate="step2-title">System Processes Report</h5>
+                                        <p data-translate="step2-desc">Our system logs your report with all details including location, date, train information, and images if provided.</p>
+                                        <div class="d-flex gap-2 mt-2">
+                                            <span class="badge bg-secondary">📝 Database</span>
+                                            <span class="badge bg-secondary">🔍 Searchable</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Step 3 -->
+                                <div class="timeline-item">
+                                    <div class="timeline-marker bg-warning">
+                                        <span class="text-white fw-bold">3</span>
+                                    </div>
+                                    <div class="timeline-content">
+                                        <h5 data-translate="step3-title">Browse & Search</h5>
+                                        <p data-translate="step3-desc">Users can browse through found items or search for specific lost items. If you find your lost item, you can claim it.</p>
+                                        <div class="d-flex gap-2 mt-2">
+                                            <span class="badge bg-info">🔎 Search</span>
+                                            <span class="badge bg-info">📋 Browse</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Step 4 -->
+                                <div class="timeline-item">
+                                    <div class="timeline-marker bg-success">
+                                        <span class="text-white fw-bold">4</span>
+                                    </div>
+                                    <div class="timeline-content">
+                                        <h5 data-translate="step4-title">Submit Claim</h5>
+                                        <p data-translate="step4-desc">Click "Claim" on a found item that matches yours. Your claim goes to admin for review and verification.</p>
+                                        <div class="d-flex gap-2 mt-2">
+                                            <span class="badge bg-primary">✋ Claim</span>
+                                            <span class="badge bg-primary">⏳ Pending</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Step 5 -->
+                                <div class="timeline-item">
+                                    <div class="timeline-marker bg-secondary">
+                                        <span class="text-white fw-bold">5</span>
+                                    </div>
+                                    <div class="timeline-content">
+                                        <h5 data-translate="step5-title">Admin Review</h5>
+                                        <p data-translate="step5-desc">Our admin team reviews claims for authenticity. They verify ownership details and make decisions.</p>
+                                        <div class="d-flex gap-2 mt-2">
+                                            <span class="badge bg-dark">🛠 Admin</span>
+                                            <span class="badge bg-dark">✅ Verification</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Step 6 -->
+                                <div class="timeline-item">
+                                    <div class="timeline-marker bg-success">
+                                        <span class="text-white fw-bold">6</span>
+                                    </div>
+                                    <div class="timeline-content">
+                                        <h5 data-translate="step6-title">Decision & Notification</h5>
+                                        <p data-translate="step6-desc">You receive an email notification. If approved, collect your item from the station. If rejected, you can appeal or continue searching.</p>
+                                        <div class="d-flex gap-2 mt-2">
+                                            <span class="badge bg-success">📧 Email</span>
+                                            <span class="badge bg-success">🚂 Collection</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Workflow Summary -->
+                    <div class="mt-4 p-3 bg-light rounded">
+                        <h6 class="fw-bold" data-translate="workflow-summary">Workflow Summary:</h6>
+                        <div class="row text-center">
+                            <div class="col-md-3">
+                                <div class="p-2">
+                                    <div class="fs-3 mb-2">📝</div>
+                                    <small data-translate="workflow-report">Report</small>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="p-2">
+                                    <div class="fs-3 mb-2">🔍</div>
+                                    <small data-translate="workflow-search">Search</small>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="p-2">
+                                    <div class="fs-3 mb-2">✋</div>
+                                    <small data-translate="workflow-claim">Claim</small>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="p-2">
+                                    <div class="fs-3 mb-2">🚂</div>
+                                    <small data-translate="workflow-collect">Collect</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FAQ Section -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-body p-4">
+                    <h3 class="card-title mb-4" data-translate="faq-title">Frequently Asked Questions</h3>
+                    
+                    <div class="accordion" id="faqAccordion">
+                        <!-- FAQ 1 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    <span data-translate="faq1-q">How do I report a lost item?</span>
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    <span data-translate="faq1-a">To report a lost item, click on "I Lost Something" on the home page, then fill out the form with details about your item including when and where you lost it. You can also upload photos to help identify your item.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 2 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    <span data-translate="faq2-q">I found an item, what should I do?</span>
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    <span data-translate="faq2-a">Thank you for your honesty! Click on "I Found Something" on the home page and provide details about the item, where you found it, and when. This helps us return it to its rightful owner.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 3 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    <span data-translate="faq3-q">How long are items kept?</span>
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    <span data-translate="faq3-a">Items are typically kept for 30 days. After this period, unclaimed items may be donated or disposed of according to railway regulations. We recommend checking regularly if you've lost something.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 4 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                    <span data-translate="faq4-q">How do I claim a found item?</span>
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    <span data-translate="faq4-a">If you see your item in the found items section, click on it and select "Claim Item". You'll need to provide proof of ownership and details that match the item description to verify it belongs to you.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 5 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                                    <span data-translate="faq5-q">Which trains are covered by this system?</span>
+                                </button>
+                            </h2>
+                            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    <span data-translate="faq5-a">Our system covers all trains in the Moroccan railway network, including routes between Kenitra, Casa Port, Fes, Marrakech, and Tangier. Both regular and TGV trains are included.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Section -->
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <h3 class="card-title mb-4" data-translate="contact-title">Still Need Help?</h3>
+                    <p class="text-muted mb-4" data-translate="contact-desc">If you couldn't find the answer you're looking for, please don't hesitate to contact our support team.</p>
+                    
+                    <div class="row">
+                        <div class="col-md-4 text-center mb-3">
+                            <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                                <span class="fs-3 text-primary">📧</span>
+                            </div>
+                            <h5 data-translate="email-support">Email Support</h5>
+                            <p class="text-muted">support@lostfound.com</p>
+                            <small class="text-muted" data-translate="email-response">Response within 24 hours</small>
+                        </div>
+                        
+                        <div class="col-md-4 text-center mb-3">
+                            <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                                <span class="fs-3 text-success">📞</span>
+                            </div>
+                            <h5 data-translate="phone-support">Phone Support</h5>
+                            <p class="text-muted">+212 5XX-XXX-XXX</p>
+                            <small class="text-muted" data-translate="phone-hours">Mon-Fri 8AM-6PM</small>
+                        </div>
+                        
+                        <div class="col-md-4 text-center mb-3">
+                            <div class="bg-info bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                                <span class="fs-3 text-info">📍</span>
+                            </div>
+                            <h5 data-translate="in-person">In-Person</h5>
+                            <p class="text-muted">Major Railway Stations</p>
+                            <small class="text-muted" data-translate="station-hours">Daily 6AM-10PM</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<style>
+.timeline {
+    position: relative;
+    padding-left: 40px;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #e9ecef;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.timeline-marker {
+    position: absolute;
+    left: -30px;
+    top: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.timeline-content {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 3px solid #007bff;
+}
+</style>

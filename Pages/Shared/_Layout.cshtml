@@ -1,0 +1,1253 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using projet_dotnet.Models
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - LostFound</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <!-- Site CSS -->
+    <link rel="stylesheet" href="~/css/site.css?v=1.0.1" />
+
+    <!-- Custom inline styles to ensure they load -->
+    <style>
+        /* DEBUG: Very obvious styles to test */
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #f5f7fb !important;
+            font-family: 'Inter', 'Segoe UI', sans-serif !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+        
+        .navbar {
+            background-color: white !important;
+            backdrop-filter: blur(10px) !important;
+            border-bottom: 2px solid #e0e0e0 !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1) !important;
+        }
+        
+        .navbar-brand {
+            color: #007bff !important;
+            font-size: 1.5rem !important;
+            font-weight: 700 !important;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #0b1d3a, #1b5fa7) !important;
+            padding: 100px 20px 140px !important;
+            color: white !important;
+            display: block !important;
+            width: 100% !important;
+        }
+        
+        .hero h1 {
+            color: white !important;
+            font-size: 3rem !important;
+            font-weight: 800 !important;
+        }
+        
+        .hero p {
+            color: white !important;
+            opacity: 0.9 !important;
+        }
+        
+        .home-card {
+            border-radius: 20px !important;
+            padding: 50px !important;
+            color: white !important;
+            text-align: center !important;
+            margin: 20px 0 !important;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.15) !important;
+        }
+        
+        .home-card.found {
+            background: linear-gradient(135deg, #1f8f4e, #3ccf91) !important;
+        }
+        
+        .home-card.lost {
+            background: linear-gradient(135deg, #a12c2c, #e35d5b) !important;
+        }
+        
+        .home-actions {
+            margin-top: -80px !important;
+            position: relative !important;
+            z-index: 10 !important;
+        }
+        
+        .btn {
+            border-radius: 50px !important;
+            padding: 12px 28px !important;
+            font-weight: 600 !important;
+        }
+    </style>
+
+</head>
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm px-4">
+        <a class="navbar-brand fw-bold text-primary" asp-page="/Index">
+            <span class="fs-3">🚂</span> LostFound
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMain"
+                aria-controls="navbarMain"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end" id="navbarMain">
+            <ul class="navbar-nav align-items-center gap-2">
+
+                <!-- Language Switcher -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle text-dark" href="#" id="languageDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <span class="flag-icon">🇬🇧</span> <span id="currentLang">EN</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="languageDropdown">
+                        <li><a class="dropdown-item" href="#" data-lang="en"><span class="flag-icon">🇬🇧</span> English</a></li>
+                        <li><a class="dropdown-item" href="#" data-lang="fr"><span class="flag-icon">🇫🇷</span> Français</a></li>
+                        <li><a class="dropdown-item" href="#" data-lang="ar"><span class="flag-icon">🇲🇦</span> العربية</a></li>
+                    </ul>
+                </li>
+
+                <!-- Theme Toggle -->
+                <li class="nav-item">
+                    <button class="btn btn-sm btn-outline-secondary rounded-circle p-2" title="Toggle theme" id="themeToggle">
+                        🌙
+                    </button>
+                </li>
+
+                <!-- Help -->
+                <li class="nav-item">
+                    <a class="btn btn-sm btn-outline-info rounded-circle p-2" asp-page="/Help" title="Help">
+                        ❓
+                    </a>
+                </li>
+
+                @if (User.Identity != null && User.Identity.IsAuthenticated)
+                {
+                    <!-- LOGGED IN -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle text-dark" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
+                            👤
+                        </div>
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                        <li>
+                            <a class="dropdown-item"
+                               asp-area="Identity"
+                               asp-page="/Account/Manage/Index">
+                                👤 <span data-translate="account">Account</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" asp-page="/MyReports/Index">
+                                📊 <span data-translate="dashboard">Dashboard</span>
+                            </a>
+                        </li>
+
+                        @if (User.IsInRole("Admin"))
+                            {
+                        <li>
+                            <a class="dropdown-item fw-bold text-primary"
+                               asp-page="/Admin/Dashboard/Index">
+                                🛠 <span data-translate="admin-dashboard">Admin Dashboard</span>
+                            </a>
+                        </li>
+                        <li><hr class="dropdown-divider" /></li>
+                            }
+
+                        <li>
+                            <form method="post"
+                                  asp-area="Identity"
+                                  asp-page="/Account/Logout"
+                                  asp-route-returnUrl="/">
+                                <button class="dropdown-item text-danger">
+                                    🚪 <span data-translate="logout">Logout</span>
+                                </button>
+                            </form>
+                        </li>
+                    </ul>
+                </li>
+                }
+                else
+                {
+ <!-- GUEST -->
+                <li class="nav-item">
+                    <a class="btn btn-outline-primary rounded-pill px-4"
+                       asp-area="Identity"
+                       asp-page="/Account/Login">
+                        <span data-translate="login">Login</span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="btn btn-primary rounded-pill px-4"
+                       asp-area="Identity"
+                       asp-page="/Account/Register">
+                        <span data-translate="register">Sign Up</span>
+                    </a>
+                </li>
+                }
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ================= PAGE CONTENT ================= -->
+    <main class="container-fluid px-0">
+        @RenderBody()
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5 class="fw-bold">🚂 LostFound</h5>
+                    <p class="text-muted">Railway Lost & Found System - Helping passengers reconnect with their belongings.</p>
+                </div>
+                <div class="col-md-4">
+                    <h6 data-translate="quick-links">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="/" class="text-muted text-decoration-none" data-translate="home">Home</a></li>
+                        <li><a href="/FoundItems" class="text-muted text-decoration-none" data-translate="found-items">Found Items</a></li>
+                        <li><a href="/LostItems" class="text-muted text-decoration-none" data-translate="lost-items">Lost Items</a></li>
+                        <li><a href="/Help" class="text-muted text-decoration-none" data-translate="help">Help</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h6 data-translate="contact">Contact</h6>
+                    <p class="text-muted">
+                        📧 support@lostfound.com<br>
+                        📞 +212 5XX-XXX-XXX<br>
+                        📍 Morocco Railway Network
+                    </p>
+                </div>
+            </div>
+            <hr class="bg-secondary">
+            <div class="text-center">
+                <small class="text-muted">© 2026 LostFound. All rights reserved.</small>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= SCRIPTS (ORDER MATTERS) ================= -->
+    <!-- jQuery (REQUIRED for validation) -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <!-- jQuery Validation -->
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+
+    <!-- Bootstrap JS -->
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    @RenderSection("Scripts", required: false)
+
+    <!-- Custom JavaScript -->
+    <script>
+        // Translation dictionary
+        const translations = {
+            en: {
+                'login': 'Login',
+                'register': 'Sign Up',
+                'account': 'Account',
+                'dashboard': 'Dashboard',
+                'admin-dashboard': 'Admin Dashboard',
+                'logout': 'Logout',
+                'home': 'Home',
+                'found-items': 'Found Items',
+                'lost-items': 'Lost Items',
+                'help': 'Help',
+                'quick-links': 'Quick Links',
+                'contact': 'Contact',
+                'welcome-title': 'Welcome to the Railway Lost & Found System',
+                'welcome-subtitle': 'We help you reconnect with your lost belongings.',
+                'found-something': 'I Found Something',
+                'lost-something': 'I Lost Something',
+                'found-desc': 'Help return a lost item to its owner.',
+                'lost-desc': 'Search through items that were found or report your loss.',
+                'report-found': 'Report a Found Item',
+                'browse-found': 'Browse All Found Items',
+                'log-loss': 'Log a Loss Report',
+                'help-title': 'Help Center',
+                'help-subtitle': 'Find answers to common questions about our Lost & Found system',
+                'faq-title': 'Frequently Asked Questions',
+                'faq1-q': 'How do I report a lost item?',
+                'faq1-a': 'To report a lost item, click on "I Lost Something" on the home page, then fill out the form with details about your item including when and where you lost it. You can also upload photos to help identify your item.',
+                'faq2-q': 'I found an item, what should I do?',
+                'faq2-a': 'Thank you for your honesty! Click on "I Found Something" on the home page and provide details about the item, where you found it, and when. This helps us return it to its rightful owner.',
+                'faq3-q': 'How long are items kept?',
+                'faq3-a': 'Items are typically kept for 30 days. After this period, unclaimed items may be donated or disposed of according to railway regulations. We recommend checking regularly if you\'ve lost something.',
+                'faq4-q': 'How do I claim a found item?',
+                'faq4-a': 'If you see your item in the found items section, click on it and select "Claim Item". You\'ll need to provide proof of ownership and details that match the item description to verify it belongs to you.',
+                'faq5-q': 'Which trains are covered by this system?',
+                'faq5-a': 'Our system covers all trains in the Moroccan railway network, including routes between Kenitra, Casa Port, Fes, Marrakech, and Tangier. Both regular and TGV trains are included.',
+                'contact-title': 'Still Need Help?',
+                'contact-desc': 'If you couldn\'t find the answer you\'re looking for, please don\'t hesitate to contact our support team.',
+                'email-support': 'Email Support',
+                'email-response': 'Response within 24 hours',
+                'phone-support': 'Phone Support',
+                'phone-hours': 'Mon-Fri 8AM-6PM',
+                'in-person': 'In-Person',
+                'station-hours': 'Daily 6AM-10PM',
+                'login-title': 'Welcome Back',
+                'login-subtitle': 'Sign in to your LostFound account',
+                'login-heading': 'Sign In',
+                'email': 'Email',
+                'password': 'Password',
+                'remember-me': 'Remember me',
+                'forgot-password': 'Forgot your password?',
+                'register-new': 'Register as a new user',
+                'resend-confirmation': 'Resend email confirmation',
+                'external-login': 'Use another service to log in',
+                'no-external': 'There are no external authentication services configured. See this article about setting up this ASP.NET application to support logging in via external services.',
+                'register-title': 'Join LostFound',
+                'register-subtitle': 'Create your account to start reporting and finding lost items',
+                'create-account': 'Create a New Account',
+                'full-name': 'Full Name',
+                'phone': 'Phone',
+                'confirm-password': 'Confirm Password',
+                'external-register': 'Use another service to register',
+                'no-external-register': 'There are no external authentication services configured.',
+                'lost-items': 'Lost Items',
+                'lost-items-desc': 'Browse through reported lost items',
+                'reported-lost-items': 'Reported Lost Items',
+                'report-new-lost': 'Report New Lost Item',
+                'title': 'Title',
+                'location': 'Location',
+                'date': 'Date',
+                'date-lost': 'Date Lost',
+                'date-found': 'Date Found',
+                'actions': 'Actions',
+                'details': 'Details',
+                'no-lost-items': 'No lost items reported yet',
+                'be-first': 'Be the first to report a lost item',
+                'report-lost-item': 'Report Lost Item',
+                'report-lost-desc': 'Help us find your lost belongings by providing detailed information',
+                'report-lost-form': 'Report Your Lost Item',
+                'item-title': 'Item Title',
+                'lost-location': 'Lost Location',
+                'found-location': 'Found Location',
+                'lost-date': 'Date Lost',
+                'found-date': 'Date Found',
+                'select-train': '-- Select Train --',
+                'description': 'Description',
+                'upload-images': 'Upload Images',
+                'upload-instructions': 'Click to upload or drag and drop images',
+                'upload-note': 'You can upload multiple images. Supported formats: JPG, PNG, GIF',
+                'submit-report': 'Submit Report',
+                'lost-item-details': 'Lost Item Details',
+                'lost-item-details-desc': 'View detailed information about this lost item',
+                'status-lost': 'Lost',
+                'back-to-list': 'Back to List',
+                'report-found-item': 'Report Found Item',
+                'images': 'Images',
+                'no-images': 'No images available',
+                'found-items': 'Found Items',
+                'found-items-desc': 'Browse through items that have been found and reported',
+                'reported-found-items': 'Reported Found Items',
+                'report-new-found': 'Report New Found Item',
+                'no-found-items': 'No found items reported yet',
+                'be-first-found': 'Be the first to report a found item',
+                'status': 'Status',
+                'claim': 'Claim',
+                'report-found-desc': 'Help return lost items to their rightful owners',
+                'report-found-form': 'Report Your Found Item',
+                'how-it-works': 'How It Works',
+                'step1-title': 'Report Lost or Found Item',
+                'step1-desc': 'If you lost something, report it with details. If you found something, report it to help return it to its owner.',
+                'step2-title': 'System Processes Report',
+                'step2-desc': 'Our system logs your report with all details including location, date, train information, and images if provided.',
+                'step3-title': 'Browse & Search',
+                'step3-desc': 'Users can browse through found items or search for specific lost items. If you find your lost item, you can claim it.',
+                'step4-title': 'Submit Claim',
+                'step4-desc': 'Click "Claim" on a found item that matches yours. Your claim goes to admin for review and verification.',
+                'step5-title': 'Admin Review',
+                'step5-desc': 'Our admin team reviews claims for authenticity. They verify ownership details and make decisions.',
+                'step6-title': 'Decision & Notification',
+                'step6-desc': 'You receive an email notification. If approved, collect your item from the station. If rejected, you can appeal or continue searching.',
+                'workflow-summary': 'Workflow Summary:',
+                'workflow-report': 'Report',
+                'workflow-search': 'Search',
+                'workflow-claim': 'Claim',
+                'workflow-collect': 'Collect',
+                'my-reports': 'My Reports',
+                'my-reports-desc': 'Manage your lost items, found items, and claims',
+                'lost-items-count': 'items',
+                'found-items-count': 'items',
+                'claims-count': 'claims',
+                'reported': 'Reported',
+                'submitted': 'Submitted',
+                'my-lost-items': 'My Lost Items',
+                'my-found-items': 'My Found Items',
+                'my-claims': 'My Claims',
+                'no-lost-items': 'You haven\'t reported any lost items.',
+                'no-lost-items-desc': 'If you\'ve lost something, report it here so others can help find it.',
+                'no-found-items': 'You haven\'t reported any found items.',
+                'no-found-items-desc': 'If you\'ve found something, report it here to help return it to its owner.',
+                'no-claims': 'You haven\'t claimed any items yet.',
+                'no-claims-desc': 'Browse through found items and claim items that belong to you.',
+                'report-lost': 'Report Lost Item',
+                'report-found': 'Report Found Item',
+                'report-lost-item': 'Report Lost Item',
+                'report-found-item': 'Report Found Item',
+                'browse-found': 'Browse Found Items',
+                'edit': 'Edit',
+                'view-item': 'View Item',
+                'cancel-claim': 'Cancel',
+                'claim-date': 'Claim Date',
+                'item': 'Item',
+                'pending-claims': 'Pending',
+                'approved-claims': 'Approved',
+                'rejected-claims': 'Rejected',
+                'external-login': 'Use another service to log in',
+                'no-external': 'There are no external authentication services configured. See this article about setting up this ASP.NET application to support logging in via external services.',
+                'external-register': 'Use another service to register',
+                'no-external-register': 'There are no external authentication services configured.',
+                // Additional keys for external auth (even though removed, prevent JS errors)
+                'use-another-service-login': 'Use another service to log in',
+                'use-another-service-register': 'Use another service to register',
+                // Help page - How It Works section
+                'how-it-works': 'How It Works',
+                'how-it-works-subtitle': 'Understanding the LostFound Process',
+                'step1-title': 'Report Lost Item',
+                'step1-desc': 'If you\'ve lost something, report it immediately with details like description, location, and when it was lost.',
+                'step2-title': 'Browse Found Items',
+                'step2-desc': 'Search through items found by others. Use filters to narrow down by train, date, or item type.',
+                'step3-title': 'Find Your Item',
+                'step3-desc': 'When you spot your item, click on it to see full details and verify it matches what you lost.',
+                'step4-title': 'Submit Claim',
+                'step4-desc': 'Click "Claim" on a found item that matches yours. Your claim goes to admin for review and verification.',
+                'step5-title': 'Admin Review',
+                'step5-desc': 'Our admin team reviews claims for authenticity. They verify ownership details and make decisions.',
+                'step6-title': 'Decision & Notification',
+                'step6-desc': 'You receive an email notification. If approved, collect your item from the station. If rejected, you can appeal or continue searching.',
+                'workflow-summary': 'Workflow Summary:',
+                'workflow-report': 'Report',
+                'workflow-search': 'Search',
+                'workflow-claim': 'Claim',
+                'workflow-collect': 'Collect',
+                // Statistics section
+                'items-found': 'Items Found',
+                'items-returned': 'Items Returned',
+                'active-users': 'Active Users',
+                'stations-covered': 'Stations Covered',
+                // Found Items page
+                'found-items-desc': 'Browse through items that have been found and reported',
+                'reported-found-items': 'Reported Found Items',
+                'report-new-found': 'Report New Found Item',
+                'no-found-items': 'No found items reported yet',
+                'be-first-found': 'Be the first to report a found item',
+                'report-found-item': 'Report Found Item',
+                // Lost Items page
+                'lost-items-desc': 'Browse through reported lost items',
+                'reported-lost-items': 'Reported Lost Items',
+                'report-new-lost': 'Report New Lost Item',
+                'no-lost-items': 'No lost items reported yet',
+                'be-first': 'Be the first to report a lost item',
+                'report-lost-item': 'Report Lost Item',
+                // Create pages (both Lost and Found)
+                'report-found-desc': 'Help return lost items to their rightful owners',
+                'report-lost-desc': 'Help us find your lost belongings by providing detailed information',
+                'report-found-form': 'Report Your Found Item',
+                'report-lost-form': 'Report Your Lost Item',
+                'item-title': 'Item Title',
+                'found-location': 'Found Location',
+                'lost-location': 'Lost Location',
+                'found-date': 'Date Found',
+                'lost-date': 'Date Lost',
+                'select-train': '-- Select Train --',
+                'upload-images': 'Upload Images',
+                'upload-instructions': 'Click to upload or drag and drop images',
+                'upload-note': 'You can upload multiple images. Supported formats: JPG, PNG, GIF',
+                'submit-report': 'Submit Report',
+                // Hero demo section
+                'demo-step1': 'Report',
+                'demo-step1-desc': 'Lost or found item',
+                'demo-step2': 'Search',
+                'demo-step2-desc': 'Browse items',
+                'demo-step3': 'Reclaim',
+                'demo-step3-desc': 'Get your item back',
+                'learn-more': 'Learn How It Works',
+                // Account Manage pages
+                'profile': 'Profile',
+                'profile-desc': 'Manage your account information and preferences',
+                'edit-profile': 'Edit Profile',
+                'email': 'Email',
+                'password': 'Password',
+                'external-logins': 'External logins',
+                'two-factor-authentication': 'Two-factor authentication',
+                'personal-data': 'Personal data',
+                'save': 'Save',
+                'save-changes': 'Save Changes',
+                'full-name': 'Full Name',
+                'phone': 'Phone'
+            },
+            fr: {
+                'login': 'Connexion',
+                'register': 'S\'inscrire',
+                'account': 'Compte',
+                'dashboard': 'Tableau de bord',
+                'admin-dashboard': 'Tableau de bord Admin',
+                'logout': 'Déconnexion',
+                'home': 'Accueil',
+                'found-items': 'Objets trouvés',
+                'lost-items': 'Objets perdus',
+                'help': 'Aide',
+                'quick-links': 'Liens rapides',
+                'contact': 'Contact',
+                'welcome-title': 'Bienvenue au Système Objets Trouvés du Chemin de Fer',
+                'welcome-subtitle': 'Nous vous aidons à retrouver vos biens perdus.',
+                'found-something': 'J\'ai trouvé quelque chose',
+                'lost-something': 'J\'ai perdu quelque chose',
+                'found-desc': 'Aidez à retourner un objet perdu à son propriétaire.',
+                'lost-desc': 'Parcourez les objets trouvés ou signalez votre perte.',
+                'report-found': 'Signaler un objet trouvé',
+                'browse-found': 'Parcourir tous les objets trouvés',
+                'log-loss': 'Enregistrer une perte',
+                'help-title': 'Centre d\'aide',
+                'help-subtitle': 'Trouvez des réponses aux questions courantes sur notre système de perte et de trouvaille',
+                'faq-title': 'Questions Fréquemment Posées',
+                'faq1-q': 'Comment signaler un objet perdu?',
+                'faq1-a': 'Pour signaler un objet perdu, cliquez sur "J\'ai perdu quelque chose" sur la page d\'accueil, puis remplissez le formulaire avec des détails sur votre objet y compris quand et où vous l\'avez perdu. Vous pouvez également télécharger des photos pour aider à identifier votre objet.',
+                'faq2-q': 'J\'ai trouvé un objet, que devrais-je faire?',
+                'faq2-a': 'Merci pour votre honnêteté! Cliquez sur "J\'ai trouvé quelque chose" sur la page d\'accueil et fournissez des détails sur l\'objet, où vous l\'avez trouvé, et quand. Cela nous aide à le retourner à son propriétaire légitime.',
+                'faq3-q': 'Combien de temps les objets sont-ils conservés?',
+                'faq3-a': 'Les objets sont généralement conservés pendant 30 jours. Après cette période, les objets non réclamés peuvent être donnés ou éliminés selon les réglementations ferroviaires. Nous recommandons de vérifier régulièrement si vous avez perdu quelque chose.',
+                'faq4-q': 'Comment réclamer un objet trouvé?',
+                'faq4-a': 'Si vous voyez votre objet dans la section des objets trouvés, cliquez dessus et sélectionnez "Réclamer l\'objet". Vous devrez fournir une preuve de propriété et des détails qui correspondent à la description de l\'objet pour vérifier qu\'il vous appartient.',
+                'faq5-q': 'Quels trains sont couverts par ce système?',
+                'faq5-a': 'Notre système couvre tous les trains du réseau ferroviaire marocain, y compris les routes entre Kenitra, Casa Port, Fes, Marrakech, et Tangier. Les trains réguliers et TGV sont inclus.',
+                'contact-title': 'Besoin d\'aide supplémentaire?',
+                'contact-desc': 'Si vous n\'avez pas trouvé la réponse que vous cherchez, n\'hésitez pas à contacter notre équipe de support.',
+                'email-support': 'Support Email',
+                'email-response': 'Réponse dans 24 heures',
+                'phone-support': 'Support Téléphonique',
+                'phone-hours': 'Lun-Ven 8H-18H',
+                'in-person': 'En Personne',
+                'station-hours': 'Quotidien 6H-22H',
+                'login-title': 'Bon Retour',
+                'login-subtitle': 'Connectez-vous à votre compte LostFound',
+                'login-heading': 'Connexion',
+                'email': 'Email',
+                'password': 'Mot de passe',
+                'remember-me': 'Se souvenir de moi',
+                'forgot-password': 'Mot de passe oublié?',
+                'register-new': 'S\'inscrire comme nouvel utilisateur',
+                'resend-confirmation': 'Renvoyer la confirmation par email',
+                'external-login': 'Utiliser un autre service pour se connecter',
+                'no-external': 'Il n\'y a pas de services d\'authentification externes configurés. Voir cet article sur la configuration de cette application ASP.NET pour prendre en charge la connexion via des services externes.',
+                'register-title': 'Rejoindre LostFound',
+                'register-subtitle': 'Créez votre compte pour commencer à signaler et trouver des objets perdus',
+                'create-account': 'Créer un Nouveau Compte',
+                'full-name': 'Nom Complet',
+                'phone': 'Téléphone',
+                'confirm-password': 'Confirmer le Mot de passe',
+                'external-register': 'Utiliser un autre service pour s\'inscrire',
+                'no-external-register': 'Il n\'y a pas de services d\'authentification externes configurés.',
+                'my-reports': 'Mes Rapports',
+                'my-reports-desc': 'Gérez vos objets perdus, trouvés et vos réclamations',
+                'lost-items-count': 'éléments',
+                'found-items-count': 'éléments',
+                'claims-count': 'réclamations',
+                'reported': 'Signalés',
+                'submitted': 'Soumis',
+                'my-lost-items': 'Mes Objets Perdus',
+                'my-found-items': 'Mes Objets Trouvés',
+                'my-claims': 'Mes Réclamations',
+                'no-lost-items': 'Vous n\'avez signalé aucun objet perdu.',
+                'no-lost-items-desc': 'Si vous avez perdu quelque chose, signalez-le ici pour que d\'autres puissent aider à le trouver.',
+                'no-found-items': 'Vous n\'avez signalé aucun objet trouvé.',
+                'no-found-items-desc': 'Si vous avez trouvé quelque chose, signalez-le ici pour aider à le retourner à son propriétaire.',
+                'no-claims': 'Vous n\'avez réclamé aucun objet pour le moment.',
+                'no-claims-desc': 'Parcourez les objets trouvés et réclamez les objets qui vous appartiennent.',
+                'report-lost': 'Signaler Objet Perdu',
+                'report-found': 'Signaler Objet Trouvé',
+                'report-lost-item': 'Signaler Objet Perdu',
+                'report-found-item': 'Signaler Objet Trouvé',
+                'browse-found': 'Parcourir les Objets Trouvés',
+                'edit': 'Modifier',
+                'view-item': 'Voir l\'Objet',
+                'cancel-claim': 'Annuler',
+                'claim-date': 'Date de Réclamation',
+                'item': 'Objet',
+                'pending-claims': 'En Attente',
+                'approved-claims': 'Approuvé',
+                'rejected-claims': 'Rejeté',
+                'external-login': 'Utiliser un autre service pour se connecter',
+                'no-external': 'Il n\'y a pas de services d\'authentification externes configurés. Voir cet article sur la configuration de cette application ASP.NET pour prendre en charge la connexion via des services externes.',
+                'external-register': 'Utiliser un autre service pour s\'inscrire',
+                'no-external-register': 'Il n\'y a pas de services d\'authentification externes configurés.',
+                // Additional keys for external auth
+                'use-another-service-login': 'Utiliser un autre service pour se connecter',
+                'use-another-service-register': 'Utiliser un autre service pour s\'inscrire',
+                // Help page - How It Works section
+                'how-it-works': 'Comment Ça Marche',
+                'how-it-works-subtitle': 'Comprendre le processus LostFound',
+                'step1-title': 'Signaler un Objet Perdu',
+                'step1-desc': 'Si vous avez perdu quelque chose, signalez-le immédiatement avec des détails comme la description, l\'endroit et quand il a été perdu.',
+                'step2-title': 'Parcourir les Objets Trouvés',
+                'step2-desc': 'Parcourez les objets trouvés par d\'autres. Utilisez les filtres pour affiner par train, date ou type d\'objet.',
+                'step3-title': 'Trouver Votre Objet',
+                'step3-desc': 'Quand vous repérez votre objet, cliquez dessus pour voir les détails complets et vérifier qu\'il correspond à ce que vous avez perdu.',
+                'step4-title': 'Soumettre une Réclamation',
+                'step4-desc': 'Cliquez sur "Réclamer" sur un objet trouvé qui correspond au vôtre. Votre réclamation va à l\'administrateur pour examen et vérification.',
+                'step5-title': 'Examen Administratif',
+                'step5-desc': 'Notre équipe administrative examine les réclamations pour authenticité. Ils vérifient les détails de propriété et prennent des décisions.',
+                'step6-title': 'Décision et Notification',
+                'step6-desc': 'Vous recevez une notification par email. Si approuvé, récupérez votre objet à la gare. Si rejeté, vous pouvez faire appel ou continuer à chercher.',
+                'workflow-summary': 'Résumé du Workflow:',
+                'workflow-report': 'Signaler',
+                'workflow-search': 'Chercher',
+                'workflow-claim': 'Réclamer',
+                'workflow-collect': 'Collecter',
+                // Statistics section
+                'items-found': 'Objets Trouvés',
+                'items-returned': 'Objets Retournés',
+                'active-users': 'Utilisateurs Actifs',
+                'stations-covered': 'Stations Couvertes',
+                // Found Items page
+                'found-items-desc': 'Parcourez les objets qui ont été trouvés et signalés',
+                'reported-found-items': 'Objets Trouvés Signalés',
+                'report-new-found': 'Signaler Nouvel Objet Trouvé',
+                'no-found-items': 'Aucun objet trouvé signalé pour le moment',
+                'be-first-found': 'Soyez le premier à signaler un objet trouvé',
+                'report-found-item': 'Signaler Objet Trouvé',
+                // Lost Items page
+                'lost-items-desc': 'Parcourez les objets perdus signalés',
+                'reported-lost-items': 'Objets Perdus Signalés',
+                'report-new-lost': 'Signaler Nouvel Objet Perdu',
+                'no-lost-items': 'Aucun objet perdu signalé pour le moment',
+                'be-first': 'Soyez le premier à signaler un objet perdu',
+                'report-lost-item': 'Signaler Objet Perdu',
+                // Create pages (both Lost and Found)
+                'report-found-desc': 'Aidez à retourner les objets perdus à leurs propriétaires légitimes',
+                'report-lost-desc': 'Aidez-nous à retrouver vos objets perdus en fournissant des informations détaillées',
+                'report-found-form': 'Signaler Votre Objet Trouvé',
+                'report-lost-form': 'Signaler Votre Objet Perdu',
+                'item-title': 'Titre de l\'Objet',
+                'found-location': 'Lieu de Découverte',
+                'lost-location': 'Lieu de Perte',
+                'found-date': 'Date de Découverte',
+                'lost-date': 'Date de Perte',
+                'select-train': '-- Sélectionner le Train --',
+                'upload-images': 'Télécharger des Images',
+                'upload-instructions': 'Cliquez pour télécharger ou glissez-déposez des images',
+                'upload-note': 'Vous pouvez télécharger plusieurs images. Formats supportés: JPG, PNG, GIF',
+                'submit-report': 'Soumettre le Rapport',
+                // Hero demo section
+                'demo-step1': 'Signaler',
+                'demo-step1-desc': 'Objet perdu ou trouvé',
+                'demo-step2': 'Chercher',
+                'demo-step2-desc': 'Parcourir les objets',
+                'demo-step3': 'Récupérer',
+                'demo-step3-desc': 'Récupérez votre objet',
+                'learn-more': 'Apprendre Comment Ça Marche',
+                // Account Manage pages
+                'profile': 'Profil',
+                'profile-desc': 'Gérez vos informations et préférences de compte',
+                'edit-profile': 'Modifier le Profil',
+                'email': 'Email',
+                'password': 'Mot de passe',
+                'external-logins': 'Connexions externes',
+                'two-factor-authentication': 'Authentification à deux facteurs',
+                'personal-data': 'Données personnelles',
+                'save': 'Enregistrer',
+                'save-changes': 'Enregistrer les Modifications',
+                'full-name': 'Nom Complet',
+                'phone': 'Téléphone'
+            },
+            ar: {
+                'login': 'تسجيل الدخول',
+                'register': 'إنشاء حساب',
+                'account': 'الحساب',
+                'dashboard': 'لوحة التحكم',
+                'admin-dashboard': 'لوحة تحكم المسؤول',
+                'logout': 'تسجيل الخروج',
+                'home': 'الرئيسية',
+                'found-items': 'العثور على العناصر',
+                'lost-items': 'العناصر المفقودة',
+                'help': 'مساعدة',
+                'quick-links': 'روابط سريعة',
+                'contact': 'التواصل',
+                'welcome-title': 'مرحبا بكم في نظام فقدان والعثور على السكك الحديدية',
+                'welcome-subtitle': 'نساعدك على إعادة الاتصال بممتلكاتك المفقودة.',
+                'found-something': 'وجدت شيئا',
+                'lost-something': 'فقدت شيئا',
+                'found-desc': 'ساعد في إرجاع عنصر مفقود إلى مالكه.',
+                'lost-desc': 'ابحث في العناصر التي تم العثور عليها أو أبلغ عن فقدانك.',
+                'report-found': 'الإبلاغ عن عنصر تم العثور عليه',
+                'browse-found': 'تصفح جميع العناصر التي تم العثور عليها',
+                'log-loss': 'تسجيل فقدان',
+                'help-title': 'مركز المساعدة',
+                'help-subtitle': 'ابحث عن إجابات للأسئلة الشائعة حول نظام فقدان والعثور',
+                'faq-title': 'الأسئلة المتكررة',
+                'faq1-q': 'كيف أبلغ عن عنصر مفقود؟',
+                'faq1-a': 'للإبلاغ عن عنصر مفقود، انقر على "فقدت شيئا" على الصفحة الرئيسية، ثم املأ النموذج بتفاصيل عنصرك بما في ذلك متى وأين فقدته. يمكنك أيضا تحميل الصور للمساعدة في تحديد عنصرك.',
+                'faq2-q': 'وجدت عنصرا، ماذا يجب أن أفعل؟',
+                'faq2-a': 'شكرا لأمانتك! انقر على "وجدت شيئا" على الصفحة الرئيسية وقدم تفاصيل عن العنصر، حيث وجدته، ومتى. هذا يساعدنا في إعادته إلى مالكه الشرعي.',
+                'faq3-q': 'كم من الوقت يتم الاحتفاظ بالعناصر؟',
+                'faq3-a': 'يتم عادة الاحتفاظ بالعناصر لمدة 30 يوما. بعد هذه الفترة، قد يتم التبرع بالعناصر غير المطالب بها أو التخلص منها وفقا للوائح السكك الحديدية. نوصي بالتحقق بانتظام إذا فقدت شيئا.',
+                'faq4-q': 'كيف أطالب بعنصر تم العثور عليه؟',
+                'faq4-a': 'إذا رأيت عنصرك في قسم العناصر التي تم العثور عليها، انقر عليه واختر "المطالبة بالعنصر". ستحتاج إلى تقديم إثبات الملكية وتفاصيل تطابق وصف العنصر للتحقق من أنه ينتمي إليك.',
+                'faq5-q': 'أي القطارات مغطاة بهذا النظام؟',
+                'faq5-a': 'نظامنا يغطي جميع القطارات في شبكة السكك الحديدية المغربية، بما في ذلك المسارات بين القنيطرة، كازا بور، فاس، مراكش، وطنجة. القطارات العادية و TGV مشمولة.',
+                'contact-title': 'هل لا تزال بحاجة إلى مساعدة؟',
+                'contact-desc': 'إذا لم تجد الإجابة التي تبحث عنها، لا تتردد في الاتصال بفريق الدعم الخاص بنا.',
+                'email-support': 'البريد الإلكتروني للدعم',
+                'email-response': 'رد خلال 24 ساعة',
+                'phone-support': 'الدعم الهاتفي',
+                'phone-hours': 'الإثنين-الجمعة 8ص-6م',
+                'in-person': 'شخصيا',
+                'station-hours': 'يوميا 6ص-10م',
+                'login-title': 'مرحبا بعودتك',
+                'login-subtitle': 'سجل الدخول إلى حساب LostFound الخاص بك',
+                'login-heading': 'تسجيل الدخول',
+                'email': 'البريد الإلكتروني',
+                'password': 'كلمة المرور',
+                'remember-me': 'تذكرني',
+                'forgot-password': 'نسيت كلمة المرور؟',
+                'register-new': 'سجل كمستخدم جديد',
+                'resend-confirmation': 'إعادة إرسال تأكيد البريد الإلكتروني',
+                'external-login': 'استخدم خدمة أخرى لتسجيل الدخول',
+                'no-external': 'لا توجد خدمات مصادقة خارجية تم تكوينها. راجع هذه المقالة حول إعداد تطبيق ASP.NET هذا لدعم تسجيل الدخول عبر الخدمات الخارجية.',
+                'register-title': 'انضم إلى LostFound',
+                'register-subtitle': 'أنشئ حسابك لبدء الإبلاغ عن العناصر المفقودة والعثور عليها',
+                'create-account': 'إنشاء حساب جديد',
+                'full-name': 'الاسم الكامل',
+                'phone': 'الهاتف',
+                'confirm-password': 'تأكيد كلمة المرور',
+                'external-register': 'استخدم خدمة أخرى للتسجيل',
+                'no-external-register': 'لا توجد خدمات مصادقة خارجية تم تكوينها.',
+                'my-reports': 'تقاريري',
+                'my-reports-desc': 'إدارة عناصرك المفقودة والموجودة والمطالبات',
+                'lost-items-count': 'عناصر',
+                'found-items-count': 'عناصر',
+                'claims-count': 'مطالبات',
+                'reported': 'تم الإبلاغ',
+                'submitted': 'تم التقديم',
+                'my-lost-items': 'العناصر المفقودة الخاصة بي',
+                'my-found-items': 'العناصر الموجودة الخاصة بي',
+                'my-claims': 'المطالبات الخاصة بي',
+                'no-lost-items': 'لم تقم بالإبلاغ عن أي عناصر مفقودة.',
+                'no-lost-items-desc': 'إذا فقدت شيئا، بلغ عنه هنا حتى يتمكن الآخرون من مساعدتك في العثور عليه.',
+                'no-found-items': 'لم تقم بالإبلاغ عن أي عناصر موجودة.',
+                'no-found-items-desc': 'إذا وجدت شيئا، بلغ عنه هنا للمساعدة في إعادته إلى مالكه.',
+                'no-claims': 'لم تطالب بأي عناصر حتى الآن.',
+                'no-claims-desc': 'تصفح العناصر الموجودة وادع العناصر التي تنتم لك.',
+                'report-lost': 'الإبلاغ عن عنصر مفقود',
+                'report-found': 'الإبلاغ عن عنصر موجود',
+                'report-lost-item': 'الإبلاغ عن عنصر مفقود',
+                'report-found-item': 'الإبلاغ عن عنصر موجود',
+                'browse-found': 'تصفح العناصر الموجودة',
+                'edit': 'تحرير',
+                'view-item': 'عرض العنصر',
+                'cancel-claim': 'إلغاء',
+                'claim-date': 'تاريخ المطالبة',
+                'item': 'العنصر',
+                'pending-claims': 'في الانتظار',
+                'approved-claims': 'موافق عليه',
+                'rejected-claims': 'مرفوض',
+                'external-login': 'استخدم خدمة أخرى لتسجيل الدخول',
+                'no-external': 'لا توجد خدمات مصادقة خارجية تم تكوينها. راجع هذه المقالة حول إعداد تطبيق ASP.NET هذا لدعم تسجيل الدخول عبر الخدمات الخارجية.',
+                'external-register': 'استخدم خدمة أخرى للتسجيل',
+                'no-external-register': 'لا توجد خدمات مصادقة خارجية تم تكوينها.',
+                // Additional keys for external auth
+                'use-another-service-login': 'استخدم خدمة أخرى لتسجيل الدخول',
+                'use-another-service-register': 'استخدم خدمة أخرى للتسجيل',
+                // Help page - How It Works section
+                'how-it-works': 'كيف يعمل',
+                'how-it-works-subtitle': 'فهم عملية LostFound',
+                'step1-title': 'الإبلاغ عن عنصر مفقود',
+                'step1-desc': 'إذا فقدت شيئا، بلغ عنه فورا مع تفاصيل مثل الوصف والمكان ومتى فقدته.',
+                'step2-title': 'تصفح العناصر الموجودة',
+                'step2-desc': 'تصفح العناصر التي وجدها الآخرون. استخدم الفلاتر لتضييق البحث حسب القطار أو التاريخ أو نوع العنصر.',
+                'step3-title': 'العثور على عنصرك',
+                'step3-desc': 'عندما ترى عنصرك، انقر عليه لرؤية التفاصيل الكاملة وتحقق أنه يطابق ما فقدته.',
+                'step4-title': 'تقديم مطالبة',
+                'step4-desc': 'انقر على "مطالبة" على عنصر موجود يطابق عنصرك. تذهب مطالبتك إلى المسؤول للمراجعة والتحقق.',
+                'step5-title': 'مراجعة المسؤول',
+                'step5-desc': 'فريق المسؤول لدينا يراجع المطالبات للأصالة. يتحققون من تفاصيل الملكية ويتخذون القرارات.',
+                'step6-title': 'القرار والإشعار',
+                'step6-desc': 'تتلقى إشعارا بالبريد الإلكتروني. إذا تمت الموافقة، اجمع عنصرك من المحطة. إذا تم الرفض، يمكنك الاستئناف أو الاستمرار في البحث.',
+                'workflow-summary': 'ملخص سير العمل:',
+                'workflow-report': 'الإبلاغ',
+                'workflow-search': 'البحث',
+                'workflow-claim': 'المطالبة',
+                'workflow-collect': 'الجمع',
+                // Statistics section
+                'items-found': 'العناصر الموجودة',
+                'items-returned': 'العناصر المُعادة',
+                'active-users': 'المستخدمون النشطون',
+                'stations-covered': 'المحطات المغطاة',
+                // Found Items page
+                'found-items-desc': 'تصفح العناصر التي تم العثور عليها والإبلاغ عنها',
+                'reported-found-items': 'العناصر الموجودة المبلغ عنها',
+                'report-new-found': 'الإبلاغ عن عنصر موجود جديد',
+                'no-found-items': 'لم يتم الإبلاغ عن أي عناصر موجودة بعد',
+                'be-first-found': 'كن أول من يبلغ عن عنصر موجود',
+                'report-found-item': 'الإبلاغ عن عنصر موجود',
+                // Lost Items page
+                'lost-items-desc': 'تصفح العناصر المفقودة المبلغ عنها',
+                'reported-lost-items': 'العناصر المفقودة المبلغ عنها',
+                'report-new-lost': 'الإبلاغ عن عنصر مفقود جديد',
+                'no-lost-items': 'لم يتم الإبلاغ عن أي عناصر مفقودة بعد',
+                'be-first': 'كن أول من يبلغ عن عنصر مفقود',
+                'report-lost-item': 'الإبلاغ عن عنصر مفقود',
+                // Create pages (both Lost and Found)
+                'report-found-desc': 'ساعد في إعادة العناصر المفقودة إلى أصحابها الشرعيين',
+                'report-lost-desc': 'ساعدنا في العثور على ممتلكاتك المفقودة بتقديم معلومات مفصلة',
+                'report-found-form': 'الإبلاغ عن عنصرك الموجود',
+                'report-lost-form': 'الإبلاغ عن عنصرك المفقود',
+                'item-title': 'عنوان العنصر',
+                'found-location': 'مكان العثور',
+                'lost-location': 'مكان الفقدان',
+                'found-date': 'تاريخ العثور',
+                'lost-date': 'تاريخ الفقدان',
+                'select-train': '-- اختر القطار --',
+                'upload-images': 'رفع الصور',
+                'upload-instructions': 'انقر للرفع أو اسحب وأفلت الصور',
+                'upload-note': 'يمكنك ررفع صور متعددة. التنسيقات المدعومة: JPG, PNG, GIF',
+                'submit-report': 'تقديم التقرير',
+                // Hero demo section
+                'demo-step1': 'الإبلاغ',
+                'demo-step1-desc': 'عنصر مفقود أو موجود',
+                'demo-step2': 'البحث',
+                'demo-step2-desc': 'تصفح العناصر',
+                'demo-step3': 'استعادة',
+                'demo-step3-desc': 'استرجع عنصرك',
+                'learn-more': 'تعرف على كيفية العمل',
+                // Account Manage pages
+                'profile': 'الملف الشخصي',
+                'profile-desc': 'إدارة معلومات وتفضيلات حسابك',
+                'edit-profile': 'تعديل الملف الشخصي',
+                'email': 'البريد الإلكتروني',
+                'password': 'كلمة المرور',
+                'external-logins': 'تسجيل الدخول الخارجي',
+                'two-factor-authentication': 'المصادقة الثنائية',
+                'personal-data': 'البيانات الشخصية',
+                'save': 'حفظ',
+                'save-changes': 'حفظ التغييرات',
+                'full-name': 'الاسم الكامل',
+                'phone': 'الهاتف'
+            }
+        };
+
+        let currentLanguage = localStorage.getItem('language') || 'en';
+        let isDarkMode = localStorage.getItem('darkMode') === 'true';
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Apply saved theme
+            if (isDarkMode) {
+                document.body.classList.add('dark-mode');
+                document.getElementById('themeToggle').textContent = '☀️';
+            }
+
+            // Apply saved language
+            setLanguage(currentLanguage);
+
+            // Initialize Bootstrap dropdowns
+            var dropdownElementList = [].slice.call(document.querySelectorAll('[data-bs-toggle="dropdown"]'));
+            var dropdownList = dropdownElementList.map(function (dropdownToggleEl) {
+                return new bootstrap.Dropdown(dropdownToggleEl);
+            });
+        });
+
+        // Theme toggle
+        document.getElementById('themeToggle')?.addEventListener('click', function() {
+            isDarkMode = !isDarkMode;
+            document.body.classList.toggle('dark-mode');
+            this.textContent = isDarkMode ? '☀️' : '🌙';
+            localStorage.setItem('darkMode', isDarkMode);
+        });
+
+        // Language switcher
+        document.querySelectorAll('[data-lang]').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                const lang = this.getAttribute('data-lang');
+                setLanguage(lang);
+            });
+        });
+
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            localStorage.setItem('language', lang);
+            
+            // Update current language display
+            document.getElementById('currentLang').textContent = lang.toUpperCase();
+            
+            // Update all translatable elements
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[lang] && translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+
+            // Update RTL for Arabic
+            if (lang === 'ar') {
+                document.documentElement.setAttribute('dir', 'rtl');
+                document.body.setAttribute('dir', 'rtl');
+            } else {
+                document.documentElement.removeAttribute('dir');
+                document.body.removeAttribute('dir');
+            }
+        }
+
+        // Dark mode styles
+        const darkModeStyles = `
+            .dark-mode {
+                background-color: #1a1a1a !important;
+                color: #ffffff !important;
+            }
+            .dark-mode .navbar {
+                background-color: #2d2d2d !important;
+                border-bottom: 1px solid #444 !important;
+            }
+            .dark-mode .navbar-brand {
+                color: #ffffff !important;
+            }
+            .dark-mode .nav-link {
+                color: #ffffff !important;
+            }
+            .dark-mode .dropdown-menu {
+                background-color: #2d2d2d !important;
+                border: 1px solid #444 !important;
+            }
+            .dark-mode .dropdown-item {
+                color: #ffffff !important;
+            }
+            .dark-mode .dropdown-item:hover {
+                background-color: #444 !important;
+            }
+            .dark-mode footer {
+                background-color: #0d0d0d !important;
+            }
+            .dark-mode .text-muted {
+                color: #b0b0b0 !important;
+            }
+            /* Global dark mode fixes for all pages */
+            .dark-mode body {
+                background-color: #1a1a1a !important;
+                color: #ffffff !important;
+            }
+            .dark-mode .card {
+                background-color: #2d2d2d !important;
+                border-color: #444 !important;
+            }
+            .dark-mode .card-body {
+                background-color: #2d2d2d !important;
+                color: #ffffff !important;
+            }
+            .dark-mode .card-header {
+                background-color: #3d3d3d !important;
+                border-bottom-color: #555 !important;
+                color: #ffffff !important;
+            }
+            .dark-mode .card-footer {
+                background-color: #3d3d3d !important;
+                border-top-color: #555 !important;
+                color: #ffffff !important;
+            }
+            .dark-mode .accordion-button {
+                background-color: #3d3d3d !important;
+                color: #ffffff !important;
+                border-color: #555 !important;
+            }
+            .dark-mode .accordion-button:not(.collapsed) {
+                background-color: #4d4d4d !important;
+                color: #ffffff !important;
+            }
+            .dark-mode .accordion-button:focus {
+                box-shadow: 0 0 0 0.2rem rgba(255,255,255,0.25) !important;
+            }
+            .dark-mode .accordion-button::after {
+                filter: invert(1);
+            }
+            .dark-mode .accordion-item {
+                background-color: #2d2d2d !important;
+                border-color: #444 !important;
+            }
+            .dark-mode .accordion-body {
+                background-color: #3d3d3d !important;
+                color: #ffffff !important;
+                border-color: #555 !important;
+            }
+            .dark-mode .table {
+                color: #ffffff !important;
+            }
+            .dark-mode .table thead th {
+                background-color: #3d3d3d !important;
+                border-color: #555 !important;
+                color: #ffffff !important;
+            }
+            .dark-mode .table tbody tr {
+                background-color: #2d2d2d !important;
+                border-color: #444 !important;
+            }
+            .dark-mode .table tbody tr:nth-child(even) {
+                background-color: #3d3d3d !important;
+            }
+            .dark-mode .table-hover tbody tr:hover {
+                background-color: #4d4d4d !important;
+            }
+            .dark-mode .form-control {
+                background-color: #3d3d3d !important;
+                border-color: #555 !important;
+                color: #ffffff !important;
+            }
+            .dark-mode .form-control:focus {
+                background-color: #3d3d3d !important;
+                border-color: #007bff !important;
+                color: #ffffff !important;
+                box-shadow: 0 0 0 0.2rem rgba(0,123,255,0.25) !important;
+            }
+            .dark-mode .form-label {
+                color: #ffffff !important;
+            }
+            .dark-mode .form-select {
+                background-color: #3d3d3d !important;
+                border-color: #555 !important;
+                color: #ffffff !important;
+            }
+            .dark-mode .form-text {
+                color: #b0b0b0 !important;
+            }
+            .dark-mode .btn {
+                border-color: #555 !important;
+            }
+            .dark-mode .btn-outline-primary {
+                border-color: #007bff !important;
+                color: #007bff !important;
+            }
+            .dark-mode .btn-outline-primary:hover {
+                background-color: #007bff !important;
+                color: #ffffff !important;
+            }
+            .dark-mode .btn-outline-secondary {
+                border-color: #6c757d !important;
+                color: #6c757d !important;
+            }
+            .dark-mode .btn-outline-secondary:hover {
+                background-color: #6c757d !important;
+                color: #ffffff !important;
+            }
+            .dark-mode .btn-outline-success {
+                border-color: #28a745 !important;
+                color: #28a745 !important;
+            }
+            .dark-mode .btn-outline-success:hover {
+                background-color: #28a745 !important;
+                color: #ffffff !important;
+            }
+            .dark-mode .btn-outline-info {
+                border-color: #17a2b8 !important;
+                color: #17a2b8 !important;
+            }
+            .dark-mode .btn-outline-info:hover {
+                background-color: #17a2b8 !important;
+                color: #ffffff !important;
+            }
+            .dark-mode .btn-outline-warning {
+                border-color: #ffc107 !important;
+                color: #ffc107 !important;
+            }
+            .dark-mode .btn-outline-warning:hover {
+                background-color: #ffc107 !important;
+                color: #000000 !important;
+            }
+            .dark-mode .btn-outline-danger {
+                border-color: #dc3545 !important;
+                color: #dc3545 !important;
+            }
+            .dark-mode .btn-outline-danger:hover {
+                background-color: #dc3545 !important;
+                color: #ffffff !important;
+            }
+            .dark-mode .timeline-content {
+                background-color: #3d3d3d !important;
+                color: #ffffff !important;
+                border-left-color: #007bff !important;
+            }
+            .dark-mode .timeline::before {
+                background: #555 !important;
+            }
+            .dark-mode .bg-light {
+                background-color: #3d3d3d !important;
+                color: #ffffff !important;
+            }
+            .dark-mode .bg-white {
+                background-color: #2d2d2d !important;
+                color: #ffffff !important;
+            }
+            .dark-mode .text-primary {
+                color: #0d6efd !important;
+            }
+            .dark-mode .text-secondary {
+                color: #6c757d !important;
+            }
+            .dark-mode .text-success {
+                color: #28a745 !important;
+            }
+            .dark-mode .text-danger {
+                color: #dc3545 !important;
+            }
+            .dark-mode .text-warning {
+                color: #ffc107 !important;
+            }
+            .dark-mode .text-info {
+                color: #17a2b8 !important;
+            }
+            .dark-mode .badge {
+                color: #ffffff !important;
+            }
+            .dark-mode .badge.bg-warning {
+                background-color: #ffc107 !important;
+                color: #000 !important;
+            }
+            .dark-mode .alert {
+                background-color: #3d3d3d !important;
+                border-color: #555 !important;
+                color: #ffffff !important;
+            }
+            .dark-mode .alert-primary {
+                background-color: #004085 !important;
+                border-color: #0056b3 !important;
+            }
+            .dark-mode .alert-success {
+                background-color: #155724 !important;
+                border-color: #0f5132 !important;
+            }
+            .dark-mode .alert-danger {
+                background-color: #721c24 !important;
+                border-color: #842029 !important;
+            }
+            .dark-mode .alert-warning {
+                background-color: #664d03 !important;
+                border-color: #694e15 !important;
+                color: #ffc107 !important;
+            }
+            .dark-mode .alert-info {
+                background-color: #084298 !important;
+                border-color: #0c5460 !important;
+            }
+            .dark-mode .modal-content {
+                background-color: #2d2d2d !important;
+                color: #ffffff !important;
+            }
+            .dark-mode .modal-header {
+                background-color: #3d3d3d !important;
+                border-bottom-color: #555 !important;
+                color: #ffffff !important;
+            }
+            .dark-mode .modal-footer {
+                background-color: #3d3d3d !important;
+                border-top-color: #555 !important;
+                color: #ffffff !important;
+            }
+            .dark-mode .modal-backdrop {
+                background-color: rgba(0,0,0,0.8) !important;
+            }
+            .dark-mode .pagination .page-link {
+                background-color: #3d3d3d !important;
+                border-color: #555 !important;
+                color: #ffffff !important;
+            }
+            .dark-mode .pagination .page-link:hover {
+                background-color: #4d4d4d !important;
+                border-color: #666 !important;
+                color: #ffffff !important;
+            }
+            .dark-mode .pagination .page-item.active .page-link {
+                background-color: #007bff !important;
+                border-color: #007bff !important;
+            }
+            .dark-mode .list-group-item {
+                background-color: #2d2d2d !important;
+                border-color: #444 !important;
+                color: #ffffff !important;
+            }
+            .dark-mode .list-group-item:hover {
+                background-color: #3d3d3d !important;
+            }
+            .dark-mode .list-group-item.active {
+                background-color: #007bff !important;
+                border-color: #007bff !important;
+                color: #ffffff !important;
+            }
+            .dark-mode .breadcrumb {
+                background-color: #3d3d3d !important;
+            }
+            .dark-mode .breadcrumb-item + .breadcrumb-item::before {
+                color: #b0b0b0 !important;
+            }
+            .dark-mode .progress {
+                background-color: #3d3d3d !important;
+            }
+            .dark-mode .progress-bar {
+                background-color: #007bff !important;
+            }
+            .dark-mode .spinner-border {
+                border-color: #ffffff !important;
+            }
+            .dark-mode .spinner-border::after {
+                border-color: #ffffff transparent !important;
+            }
+            .dark-mode .img-thumbnail {
+                background-color: #3d3d3d !important;
+                border-color: #555 !important;
+            }
+            .dark-mode .blockquote {
+                border-left-color: #007bff !important;
+                color: #b0b0b0 !important;
+            }
+            .dark-mode .hr {
+                border-color: #444 !important;
+            }
+            .dark-mode hr {
+                border-color: #444 !important;
+            }
+            .dark-mode .border {
+                border-color: #444 !important;
+            }
+            .dark-mode .border-top {
+                border-top-color: #444 !important;
+            }
+            .dark-mode .border-bottom {
+                border-bottom-color: #444 !important;
+            }
+            .dark-mode .border-start {
+                border-left-color: #444 !important;
+            }
+            .dark-mode .border-end {
+                border-right-color: #444 !important;
+            }
+        `;
+
+        // Add dark mode styles to head
+        const styleSheet = document.createElement('style');
+        styleSheet.textContent = darkModeStyles;
+        document.head.appendChild(styleSheet);
+    </script>
+</body>
+</html>

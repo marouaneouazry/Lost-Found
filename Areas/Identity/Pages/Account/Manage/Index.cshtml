@@ -1,0 +1,44 @@
+﻿@page
+@model projet_dotnet.Areas.Identity.Pages.Account.Manage.IndexModel
+@{
+    ViewData["Title"] = "Profile";
+}
+
+<!-- Profile Content -->
+<div class="container my-3">
+    <div class="row">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-lg border-0">
+                <div class="card-body p-5">
+                    <h2 class="text-center mb-4 fw-bold" data-translate="edit-profile">Edit Profile</h2>
+                    
+                    <partial name="_StatusMessage" for="StatusMessage" />
+
+                    <form method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-4" role="alert"></div>
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.FullName" class="form-control" placeholder="Enter your full name" />
+                            <label asp-for="Input.FullName" data-translate="full-name">Full Name</label>
+                            <span asp-validation-for="Input.FullName" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-floating mb-4">
+                            <input asp-for="Input.Phone" class="form-control" placeholder="Enter your phone number" />
+                            <label asp-for="Input.Phone" data-translate="phone">Phone</label>
+                            <span asp-validation-for="Input.Phone" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-pill" data-translate="save">Save Changes</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

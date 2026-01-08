@@ -1,0 +1,56 @@
+﻿@page
+@model projet_dotnet.Pages.Admin.Dashboard.IndexModel
+
+<h2 class="mb-4">📊Admin Dashboard</h2>
+
+<div class="row g-4">
+
+    <!-- USERS -->
+    <div class="col-md-3">
+        <a asp-page="/Admin/Users/Index" class="text-decoration-none">
+            <div class="card shadow-sm text-center border-0">
+                <div class="card-body">
+                    <h1 class="fw-bold">@Model.UsersCount</h1>
+                    <p class="text-muted mb-0">Users</p>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <!-- LOST ITEMS -->
+    <div class="col-md-3">
+        <a asp-page="/Admin/LostItems/Index" class="text-decoration-none">
+            <div class="card shadow-sm text-center border-0">
+                <div class="card-body">
+                    <h1 class="fw-bold">@Model.LostItemsCount</h1>
+                    <p class="text-muted mb-0">Lost Items</p>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <!-- FOUND ITEMS -->
+    <div class="col-md-3">
+        <a asp-page="/Admin/FoundItems/Index" class="text-decoration-none">
+            <div class="card shadow-sm text-center border-0">
+                <div class="card-body">
+                    <h1 class="fw-bold">@Model.FoundItemsCount</h1>
+                    <p class="text-muted mb-0">Found Items</p>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <!-- BOOKINGS -->
+    <div class="col-md-3">
+        <a asp-page="/Admin/Bookings/Index" class="text-decoration-none">
+            <div class="card shadow-sm text-center border-0">
+                <div class="card-body">
+                    <h1 class="fw-bold">@Model.BookingsCount</h1>
+                    <p class="text-muted mb-0">Bookings</p>
+                </div>
+            </div>
+        </a>
+    </div>
+
+</div>

@@ -1,0 +1,24 @@
+@page
+@model projet_dotnet.Pages.Bookings.MyBookingsModel
+
+<h2>Mes demandes</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Objet</th>
+            <th>Date</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var booking in Model.Bookings)
+{
+        <tr>
+            <td>@booking.FoundItem?.Title</td>
+            <td>@booking.BookingDate.ToShortDateString()</td>
+            <td>@booking.Status</td>
+        </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,53 @@
+@page
+@model projet_dotnet.Pages.Admin.FoundItems.CreateModel
+@{
+    ViewData["Title"] = "Add Found Item";
+}
+
+<h2>Add Found Item</h2>
+
+<form method="post" enctype="multipart/form-data">
+
+    <div class="mb-3">
+        <label asp-for="FoundItem.Title" class="form-label"></label>
+        <input asp-for="FoundItem.Title" class="form-control" />
+        <span asp-validation-for="FoundItem.Title" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="FoundItem.Description" class="form-label"></label>
+        <textarea asp-for="FoundItem.Description" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="FoundItem.Location" class="form-label"></label>
+        <input asp-for="FoundItem.Location" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="FoundItem.FoundDate" class="form-label"></label>
+        <input asp-for="FoundItem.FoundDate" type="date" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="FoundItem.TrainId" class="form-label"></label>
+        <input asp-for="FoundItem.TrainId" class="form-control" />
+    </div>
+
+    <!-- ? IMAGE UPLOAD -->
+    <div class="mb-3">
+        <label class="form-label">Images</label>
+        <input type="file"
+               name="Images"
+               multiple
+               accept="image/*"
+               class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Add</button>
+    <a asp-page="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

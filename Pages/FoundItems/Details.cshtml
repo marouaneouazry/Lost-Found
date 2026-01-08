@@ -1,0 +1,65 @@
+﻿@page
+@model projet_dotnet.Pages.FoundItems.DetailsModel
+
+<h2>@Model.FoundItem.Title</h2>
+
+<ul class="list-group mb-4">
+    <li class="list-group-item"><strong>Lieu:</strong> @Model.FoundItem.Location</li>
+    <li class="list-group-item"><strong>Date:</strong> @Model.FoundItem.FoundDate.ToShortDateString()</li>
+    <li class="list-group-item"><strong>Train:</strong> @Model.FoundItem.Train?.TrainNumber</li>
+    <li class="list-group-item"><strong>Description:</strong> @Model.FoundItem.Description</li>
+    <li class="list-group-item"><strong>Status:</strong> @Model.FoundItem.Status</li>
+</ul>
+
+<!-- ✅ IMAGES -->
+@if (Model.FoundItem.Images != null && Model.FoundItem.Images.Any())
+{
+<h4>Images</h4>
+
+<div class="row">
+    @foreach (var img in Model.FoundItem.Images)
+        {
+    <div class="col-md-3 mb-3">
+        <img src="@img.ImageUrl"
+             class="img-fluid rounded border img-thumbnail clickable-image"
+             style="max-height:200px; object-fit:cover; cursor:pointer;"
+             alt="Found item image"
+             data-bs-toggle="modal"
+             data-bs-target="#imageModal"
+             data-image="@img.ImageUrl" />
+    </div>
+        }
+</div>
+}
+else
+{
+<p class="text-muted">No images available.</p>
+}
+
+<a asp-page="Index" class="btn btn-secondary mt-3">Retour</a>
+
+<!-- ✅ IMAGE MODAL -->
+<div class="modal fade" id="imageModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-body p-0">
+                <img id="modalImage"
+                     src=""
+                     class="img-fluid w-100"
+                     alt="Large preview" />
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const imageModal = document.getElementById('imageModal');
+        imageModal.addEventListener('show.bs.modal', function (event) {
+            const img = event.relatedTarget;
+            const imageUrl = img.getAttribute('data-image');
+            const modalImg = document.getElementById('modalImage');
+            modalImg.src = imageUrl;
+        });
+    </script>
+}

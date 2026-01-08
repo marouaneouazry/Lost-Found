@@ -1,0 +1,73 @@
+﻿@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<!-- Register Hero Section -->
+<section class="hero text-center text-white py-4">
+    <div class="container">
+        <h1 class="display-5 fw-bold" data-translate="register-title">Join LostFound</h1>
+        <p class="lead" data-translate="register-subtitle">Create your account to start reporting and finding lost items</p>
+    </div>
+</section>
+
+<!-- Register Content -->
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-lg border-0">
+                <div class="card-body p-5">
+                    <h2 class="text-center mb-4 fw-bold" data-translate="create-account">Create a New Account</h2>
+                    
+                    <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-4" role="alert"></div>
+
+                        <!-- EMAIL -->
+                        <div class="col-md-12 mb-3">
+                            <label asp-for="Input.Email" class="form-label" data-translate="email">Email</label>
+                            <input asp-for="Input.Email" class="form-control" placeholder="name@example.com" />
+                            <span asp-validation-for="Input.Email" class="text-danger"></span>
+                        </div>
+                        
+                        <!-- FULL NAME -->
+                        <div class="col-md-12 mb-3">
+                            <label asp-for="Input.FullName" class="form-label" data-translate="full-name">Full Name</label>
+                            <input asp-for="Input.FullName" class="form-control" placeholder="Your full name" />
+                            <span asp-validation-for="Input.FullName" class="text-danger"></span>
+                        </div>
+                        
+                        <!-- PHONE -->
+                        <div class="col-md-12 mb-3">
+                            <label asp-for="Input.Phone" class="form-label" data-translate="phone">Phone</label>
+                            <input asp-for="Input.Phone" class="form-control" placeholder="Phone number" />
+                            <span asp-validation-for="Input.Phone" class="text-danger"></span>
+                        </div>
+
+                        <!-- PASSWORD -->
+                        <div class="col-md-12 mb-3">
+                            <label asp-for="Input.Password" class="form-label" data-translate="password">Password</label>
+                            <input asp-for="Input.Password" class="form-control" autocomplete="new-password" placeholder="Password" />
+                            <span asp-validation-for="Input.Password" class="text-danger"></span>
+                        </div>
+
+                        <!-- CONFIRM PASSWORD -->
+                        <div class="col-md-12 mb-4">
+                            <label asp-for="Input.ConfirmPassword" class="form-label" data-translate="confirm-password">Confirm Password</label>
+                            <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" placeholder="Confirm password" />
+                            <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid">
+                            <button id="registerSubmit" type="submit" class="btn btn-primary btn-lg rounded-pill" data-translate="register">Register</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

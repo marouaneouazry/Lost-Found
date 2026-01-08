@@ -1,0 +1,91 @@
+@page
+@model projet_dotnet.Pages.FoundItems.CreateModel
+@{
+    ViewData["Title"] = "Report Found Item";
+}
+
+<!-- Page Hero Section -->
+<section class="hero text-center text-white py-4">
+    <div class="container">
+        <h1 class="display-5 fw-bold" data-translate="report-found-item">Report Found Item</h1>
+        <p class="lead" data-translate="report-found-desc">Help return lost items to their rightful owners</p>
+    </div>
+</section>
+
+<!-- Create Found Item Content -->
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-lg border-0">
+                <div class="card-body p-5">
+                    <h2 class="text-center mb-4 fw-bold" data-translate="report-found-form">Report Your Found Item</h2>
+                    
+                    <form method="post" enctype="multipart/form-data">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="FoundItem.Title" class="form-label" data-translate="item-title">Item Title</label>
+                                <input asp-for="FoundItem.Title" class="form-control" placeholder="e.g., Black Wallet" />
+                                <span asp-validation-for="FoundItem.Title" class="text-danger"></span>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="FoundItem.Location" class="form-label" data-translate="found-location">Found Location</label>
+                                <input asp-for="FoundItem.Location" class="form-control" placeholder="e.g., Casa Port Station" />
+                                <span asp-validation-for="FoundItem.Location" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="FoundItem.FoundDate" class="form-label" data-translate="found-date">Date Found</label>
+                                <input asp-for="FoundItem.FoundDate" type="date" class="form-control" />
+                                <span asp-validation-for="FoundItem.FoundDate" class="text-danger"></span>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="FoundItem.TrainId" class="form-label" data-translate="train">Train</label>
+                                <select asp-for="FoundItem.TrainId" class="form-select">
+                                    <option value="0" data-translate="select-train">-- Select Train --</option>
+                                    @foreach (var train in Model.Trains)
+                                    {
+                                        <option value="@train.TrainId">@train.TrainNumber (@train.DepartureCity ? @train.ArrivalCity)</option>
+                                    }
+                                </select>
+                                <span asp-validation-for="FoundItem.TrainId" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="FoundItem.Description" class="form-label" data-translate="description">Description</label>
+                            <textarea asp-for="FoundItem.Description" class="form-control" rows="4" placeholder="Provide detailed description of the found item including color, size, distinguishing features..."></textarea>
+                            <span asp-validation-for="FoundItem.Description" class="text-danger"></span>
+                        </div>
+
+                        <!-- Image Upload -->
+                        <div class="mb-4">
+                            <label class="form-label" data-translate="upload-images">Upload Images</label>
+                            <div class="border-2 border-dashed border-success rounded p-4 text-center">
+                                <div class="mb-3">
+                                    <span class="fs-1 text-muted">📸</span>
+                                </div>
+                                <p class="text-muted mb-3" data-translate="upload-instructions">Click to upload or drag and drop images of the found item</p>
+                                <input type="file" name="Images" class="form-control" multiple accept="image/*" capture="environment" />
+                                <small class="text-muted" data-translate="upload-note">You can upload multiple images. Supported formats: JPG, PNG, GIF</small>
+                            </div>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success btn-lg rounded-pill">
+                                <i class="fas fa-paper-plane me-2"></i><span data-translate="submit-report">Submit Report</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

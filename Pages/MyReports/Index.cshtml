@@ -1,0 +1,383 @@
+@page
+@model projet_dotnet.Pages.MyReports.IndexModel
+@{
+    ViewData["Title"] = "My Reports";
+}
+
+<!-- Page Hero Section -->
+<section class="hero text-center text-white py-4">
+    <div class="container">
+        <h1 class="display-5 fw-bold" data-translate="my-reports">My Reports</h1>
+        <p class="lead" data-translate="my-reports-desc">Manage your lost items, found items, and claims</p>
+    </div>
+</section>
+
+<!-- My Reports Content -->
+<div class="container my-5">
+    <div class="row">
+        <!-- Statistics Cards -->
+        <div class="col-lg-4 mb-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-danger bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                            <span class="fs-3 text-danger">🔍</span>
+                        </div>
+                        <div>
+                            <h5 class="card-title mb-0" data-translate="lost-items">Lost Items</h5>
+                            <p class="text-muted mb-0" data-translate="lost-items-count">(@Model.MyLostItems.Count items)</p>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="mb-0">@Model.MyLostItems.Count</h3>
+                        <small class="text-muted" data-translate="reported">Reported</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4 mb-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                            <span class="fs-3 text-success">🎁</span>
+                        </div>
+                        <div>
+                            <h5 class="card-title mb-0" data-translate="found-items">Found Items</h5>
+                            <p class="text-muted mb-0" data-translate="found-items-count">(@Model.MyFoundItems.Count items)</p>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="mb-0">@Model.MyFoundItems.Count</h3>
+                        <small class="text-muted" data-translate="reported">Reported</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4 mb-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                            <span class="fs-3 text-primary">✋</span>
+                        </div>
+                        <div>
+                            <h5 class="card-title mb-0" data-translate="claims">Claims</h5>
+                            <p class="text-muted mb-0" data-translate="claims-count">(@Model.MyBookings.Count claims)</p>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="mb-0">@Model.MyBookings.Count</h3>
+                        <small class="text-muted" data-translate="submitted">Submitted</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= LOST ITEMS ================= -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-lg border-0">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h3 class="fw-bold mb-0" data-translate="my-lost-items">My Lost Items</h3>
+                        @if (Model.MyLostItems.Any())
+                        {
+                            <a asp-page="/LostItems/Create" class="btn btn-danger rounded-pill">
+                                <i class="fas fa-plus me-2"></i><span data-translate="report-lost">Report Lost Item</span>
+                            </a>
+                        }
+                    </div>
+
+                    @if (!Model.MyLostItems.Any())
+                    {
+                        <div class="text-center py-5">
+                            <div class="bg-light rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                <span class="fs-1 text-muted">🔍</span>
+                            </div>
+                            <h4 class="text-muted" data-translate="no-lost-items">You haven't reported any lost items.</h4>
+                            <p class="text-muted mb-4" data-translate="no-lost-items-desc">If you've lost something, report it here so others can help find it.</p>
+                            <a asp-page="/LostItems/Create" class="btn btn-danger rounded-pill">
+                                <i class="fas fa-plus me-2"></i><span data-translate="report-lost-item">Report Lost Item</span>
+                            </a>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th data-translate="title">Title</th>
+                                        <th data-translate="date-lost">Date Lost</th>
+                                        <th data-translate="train">Train</th>
+                                        <th data-translate="status">Status</th>
+                                        <th data-translate="actions">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.MyLostItems)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="bg-danger bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                                        <span class="text-danger">🔍</span>
+                                                    </div>
+                                                    <div>
+                                                        <strong>@item.Title</strong>
+                                                        @if (!string.IsNullOrEmpty(item.Description))
+                                                        {
+                                                            <br><small class="text-muted">@(item.Description.Length > 100 ? item.Description.Substring(0, 100) + "..." : item.Description)</small>
+                                                        }
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-info text-white">
+                                                    <i class="fas fa-calendar me-1"></i>@item.LostDate.ToShortDateString()
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-secondary text-white">
+                                                    <i class="fas fa-train me-1"></i>@item.Train?.TrainNumber
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <span class="badge @(item.Status == "Open" ? "bg-warning" : "bg-success") text-white">
+                                                    @item.Status
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <div class="btn-group" role="group">
+                                                    <a class="btn btn-sm btn-outline-primary rounded-pill" asp-page="/LostItems/Details" asp-route-id="@item.LostItemID">
+                                                        <i class="fas fa-eye me-1"></i><span data-translate="details">Details</span>
+                                                    </a>
+                                                    <a class="btn btn-sm btn-outline-secondary rounded-pill" asp-page="/LostItems/Edit" asp-route-id="@item.LostItemID">
+                                                        <i class="fas fa-edit me-1"></i><span data-translate="edit">Edit</span>
+                                                    </a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= FOUND ITEMS ================= -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-lg border-0">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h3 class="fw-bold mb-0" data-translate="my-found-items">My Found Items</h3>
+                        @if (Model.MyFoundItems.Any())
+                        {
+                            <a asp-page="/FoundItems/Create" class="btn btn-success rounded-pill">
+                                <i class="fas fa-plus me-2"></i><span data-translate="report-found">Report Found Item</span>
+                            </a>
+                        }
+                    </div>
+
+                    @if (!Model.MyFoundItems.Any())
+                    {
+                        <div class="text-center py-5">
+                            <div class="bg-light rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                <span class="fs-1 text-muted">🎁</span>
+                            </div>
+                            <h4 class="text-muted" data-translate="no-found-items">You haven't reported any found items.</h4>
+                            <p class="text-muted mb-4" data-translate="no-found-items-desc">If you've found something, report it here to help return it to its owner.</p>
+                            <a asp-page="/FoundItems/Create" class="btn btn-success rounded-pill">
+                                <i class="fas fa-plus me-2"></i><span data-translate="report-found-item">Report Found Item</span>
+                            </a>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th data-translate="title">Title</th>
+                                        <th data-translate="date-found">Date Found</th>
+                                        <th data-translate="train">Train</th>
+                                        <th data-translate="status">Status</th>
+                                        <th data-translate="actions">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.MyFoundItems)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                                        <span class="text-success">🎁</span>
+                                                    </div>
+                                                    <div>
+                                                        <strong>@item.Title</strong>
+                                                        @if (!string.IsNullOrEmpty(item.Description))
+                                                        {
+                                                            <br><small class="text-muted">@(item.Description.Length > 100 ? item.Description.Substring(0, 100) + "..." : item.Description)</small>
+                                                        }
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-info text-white">
+                                                    <i class="fas fa-calendar me-1"></i>@item.FoundDate.ToShortDateString()
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-secondary text-white">
+                                                    <i class="fas fa-train me-1"></i>@item.Train?.TrainNumber
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <span class="badge @(item.Status == "Available" ? "bg-success" : "bg-warning") text-white">
+                                                    @item.Status
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <div class="btn-group" role="group">
+                                                    <a class="btn btn-sm btn-outline-primary rounded-pill" asp-page="/FoundItems/Details" asp-route-id="@item.FoundItemID">
+                                                        <i class="fas fa-eye me-1"></i><span data-translate="details">Details</span>
+                                                    </a>
+                                                    <a class="btn btn-sm btn-outline-secondary rounded-pill" asp-page="/FoundItems/Edit" asp-route-id="@item.FoundItemID">
+                                                        <i class="fas fa-edit me-1"></i><span data-translate="edit">Edit</span>
+                                                    </a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= CLAIMS ================= -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-lg border-0">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h3 class="fw-bold mb-0" data-translate="my-claims">My Claims</h3>
+                        <div class="d-flex gap-2">
+                            @if (Model.MyBookings.Any(b => b.Status == "Pending"))
+                            {
+                                <span class="badge bg-warning text-warning">
+                                    <i class="fas fa-clock me-1"></i><span data-translate="pending-claims">@Model.MyBookings.Count(b => b.Status == "Pending") Pending</span>
+                                </span>
+                            }
+                            @if (Model.MyBookings.Any(b => b.Status == "Approved"))
+                            {
+                                <span class="badge bg-success text-success">
+                                    <i class="fas fa-check-circle me-1"></i><span data-translate="approved-claims">@Model.MyBookings.Count(b => b.Status == "Approved") Approved</span>
+                                </span>
+                            }
+                            @if (Model.MyBookings.Any(b => b.Status == "Rejected"))
+                            {
+                                <span class="badge bg-danger text-danger">
+                                    <i class="fas fa-times-circle me-1"></i><span data-translate="rejected-claims">@Model.MyBookings.Count(b => b.Status == "Rejected") Rejected</span>
+                                </span>
+                            }
+                        </div>
+                    </div>
+
+                    @if (!Model.MyBookings.Any())
+                    {
+                        <div class="text-center py-5">
+                            <div class="bg-light rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                <span class="fs-1 text-muted">✋</span>
+                            </div>
+                            <h4 class="text-muted" data-translate="no-claims">You haven't claimed any items yet.</h4>
+                            <p class="text-muted mb-4" data-translate="no-claims-desc">Browse through found items and claim items that belong to you.</p>
+                            <a asp-page="/FoundItems/Index" class="btn btn-primary rounded-pill">
+                                <i class="fas fa-search me-2"></i><span data-translate="browse-found">Browse Found Items</span>
+                            </a>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th data-translate="item">Item</th>
+                                        <th data-translate="train">Train</th>
+                                        <th data-translate="claim-date">Claim Date</th>
+                                        <th data-translate="status">Status</th>
+                                        <th data-translate="actions">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var booking in Model.MyBookings)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                                        <span class="text-primary">📋</span>
+                                                    </div>
+                                                    <div>
+                                                        <strong>@booking.FoundItem?.Title</strong>
+                                                        @if (!string.IsNullOrEmpty(booking.FoundItem?.Description))
+                                                        {
+                                                            <br><small class="text-muted">@(booking.FoundItem.Description.Length > 100 ? booking.FoundItem.Description.Substring(0, 100) + "..." : booking.FoundItem.Description)</small>
+                                                        }
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-secondary text-white">
+                                                    <i class="fas fa-train me-1"></i>@booking.FoundItem?.Train?.TrainNumber
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-info text-white">
+                                                    <i class="fas fa-calendar me-1"></i>@booking.BookingDate.ToShortDateString()
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <span class="badge @(booking.Status == "Pending" ? "bg-warning" : booking.Status == "Approved" ? "bg-success" : "bg-danger") text-white">
+                                                    @booking.Status
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <div class="btn-group" role="group">
+                                                    <a class="btn btn-sm btn-outline-primary rounded-pill" asp-page="/FoundItems/Details" asp-route-id="@booking.FoundItemID">
+                                                        <i class="fas fa-eye me-1"></i><span data-translate="view-item">View Item</span>
+                                                    </a>
+                                                    @if (booking.Status == "Pending")
+                                                    {
+                                                        <form method="post" asp-page-handler="Cancel" asp-route-id="@booking.BookingId" style="display: inline;">
+                                                            <button type="submit" class="btn btn-sm btn-outline-warning rounded-pill">
+                                                                <i class="fas fa-times me-1"></i><span data-translate="cancel-claim">Cancel</span>
+                                                            </button>
+                                                        </form>
+                                                    }
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

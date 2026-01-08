@@ -1,0 +1,67 @@
+/* ===== GLOBAL ===== */
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #f8f9fa;
+}
+
+/* ===== HERO ===== */
+.hero-section {
+    background: linear-gradient(135deg, #0d6efd, #0b5ed7);
+    padding: 5rem 1rem;
+    color: white;
+}
+
+.hero-title {
+    font-size: 3rem;
+    font-weight: 700;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    opacity: 0.9;
+    margin-bottom: 2rem;
+}
+
+.hero-actions .btn {
+    min-width: 220px;
+}
+
+/* ===== ACTION CARDS ===== */
+.action-card {
+    background: white;
+    border-radius: 12px;
+    padding: 2.5rem;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+    .action-card.lost {
+        border-left: 6px solid #dc3545;
+    }
+
+    .action-card.found {
+        border-left: 6px solid #198754;
+    }
+
+/* ===== HOW IT WORKS ===== */
+.how-it-works {
+    background: white;
+    padding: 4rem 0;
+}
+
+.step-card {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 2rem;
+}
+
+.step-number {
+    display: inline-block;
+    background: #0d6efd;
+    color: white;
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    border-radius: 50%;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}

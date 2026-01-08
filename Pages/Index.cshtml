@@ -1,0 +1,329 @@
+﻿@page
+@model IndexModel
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+<!-- HERO SECTION -->
+<section class="hero text-center text-white py-5" style="background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('/pic/unnamed.jpg') !important; background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important; min-height: 600px; height: 600px; display: flex; align-items: center;">
+    <div class="container d-flex flex-column justify-content-center h-100">
+        <h1 class="display-4 fw-bold hero-title mb-4" data-translate="welcome-title" style="text-align: center;">
+            Welcome to Railway Lost & Found System
+        </h1>
+        <p class="lead hero-subtitle" data-translate="welcome-subtitle" style="text-align: center; max-width: 600px; margin: 0 auto;">
+            We help you reconnect with your lost belongings.
+        </p>
+        
+        <!-- Hero Demo Section -->
+        <div class="hero-demo mt-4">
+            <div class="row g-3 justify-content-center">
+                <div class="col-auto">
+                    <div class="demo-step">
+                        <div class="demo-icon bg-white bg-opacity-20 rounded-circle d-inline-flex align-items-center justify-content-center mb-2" style="width: 50px; height: 50px;">
+                            <span class="fs-5">📝</span>
+                        </div>
+                        <div class="demo-text">
+                            <small class="d-block text-white" data-translate="demo-step1">Report</small>
+                            <small class="d-block text-white-50" data-translate="demo-step1-desc">Lost or found item</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-auto">
+                    <div class="demo-arrow text-white">
+                        <span class="fs-4">→</span>
+                    </div>
+                </div>
+                <div class="col-auto">
+                    <div class="demo-step">
+                        <div class="demo-icon bg-white bg-opacity-20 rounded-circle d-inline-flex align-items-center justify-content-center mb-2" style="width: 50px; height: 50px;">
+                            <span class="fs-5">🔍</span>
+                        </div>
+                        <div class="demo-text">
+                            <small class="d-block text-white" data-translate="demo-step2">Search</small>
+                            <small class="d-block text-white-50" data-translate="demo-step2-desc">Browse items</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-auto">
+                    <div class="demo-arrow text-white">
+                        <span class="fs-4">→</span>
+                    </div>
+                </div>
+                <div class="col-auto">
+                    <div class="demo-step">
+                        <div class="demo-icon bg-white bg-opacity-20 rounded-circle d-inline-flex align-items-center justify-content-center mb-2" style="width: 50px; height: 50px;">
+                            <span class="fs-5">🎁</span>
+                        </div>
+                        <div class="demo-text">
+                            <small class="d-block text-white" data-translate="demo-step3">Reclaim</small>
+                            <small class="d-block text-white-50" data-translate="demo-step3-desc">Get your item back</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-4">
+                <a href="/Help" class="btn btn-light btn-lg rounded-pill">
+                    <i class="fas fa-question-circle me-2"></i>
+                    <span data-translate="learn-more">Learn How It Works</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SPLIT ACTION SECTION -->
+<div class="container home-actions mt-5 mb-5" style="margin-top: 50px !important;">
+    <div class="row g-4">
+
+        <!-- FOUND ITEM -->
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0 bg-white home-card found-card scroll-reveal">
+                <div class="card-body p-5">
+                    <div class="mb-4">
+                        <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                            <span class="fs-1">🎁</span>
+                        </div>
+                    </div>
+                    <h2 class="fw-bold mb-3 text-success" data-translate="found-something">I Found Something</h2>
+                    <p class="mb-4 text-muted" data-translate="found-desc">Help return a lost item to its owner.</p>
+                    <a class="btn btn-success btn-lg rounded-pill px-5"
+                       asp-page="/FoundItems/Create" data-translate="report-found">
+                        Report a Found Item
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- LOST ITEM -->
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0 bg-white home-card lost-card scroll-reveal">
+                <div class="card-body p-5">
+                    <div class="mb-4">
+                        <div class="bg-danger bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                            <span class="fs-1">🔍</span>
+                        </div>
+                    </div>
+                    <h2 class="fw-bold mb-3 text-danger" data-translate="lost-something">I Lost Something</h2>
+                    <p class="mb-4 text-muted" data-translate="lost-desc">Search through items that were found or report your loss.</p>
+
+                    <!-- BUTTONS CONTAINER -->
+                    <div class="d-flex flex-column gap-3">
+                        <a class="btn btn-danger btn-lg rounded-pill px-5"
+                           asp-page="/FoundItems/Index" data-translate="browse-found">
+                            Browse All Found Items
+                        </a>
+
+                        <a class="btn btn-outline-danger btn-lg rounded-pill px-5"
+                           asp-page="/LostItems/Create" data-translate="log-loss">
+                            Log a Loss Report
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- QUICK STATISTICS BAR -->
+<section class="py-3 bg-light">
+    <div class="container">
+        <div class="row text-center">
+            <!-- ITEMS FOUND -->
+            <div class="col-md-3 col-6 mb-4">
+                <div class="stat-card">
+                    <div class="stat-icon bg-success bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                        <span class="fs-3 text-success">🎁</span>
+                    </div>
+                    <h3 class="stat-number fw-bold mb-1" data-target="1234">0</h3>
+                    <p class="stat-label text-muted mb-0" data-translate="items-found">Items Found</p>
+                </div>
+            </div>
+
+            <!-- ITEMS RETURNED -->
+            <div class="col-md-3 col-6 mb-4">
+                <div class="stat-card">
+                    <div class="stat-icon bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                        <span class="fs-3 text-primary">✅</span>
+                    </div>
+                    <h3 class="stat-number fw-bold mb-1" data-target="892">0</h3>
+                    <p class="stat-label text-muted mb-0" data-translate="items-returned">Items Returned</p>
+                </div>
+            </div>
+
+            <!-- ACTIVE USERS -->
+            <div class="col-md-3 col-6 mb-4">
+                <div class="stat-card">
+                    <div class="stat-icon bg-info bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                        <span class="fs-3 text-info">👥</span>
+                    </div>
+                    <h3 class="stat-number fw-bold mb-1" data-target="456">0</h3>
+                    <p class="stat-label text-muted mb-0" data-translate="active-users">Active Users</p>
+                </div>
+            </div>
+
+            <!-- STATIONS COVERED -->
+            <div class="col-md-3 col-6 mb-4">
+                <div class="stat-card">
+                    <div class="stat-icon bg-warning bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                        <span class="fs-3 text-warning">🚂</span>
+                    </div>
+                    <h3 class="stat-number fw-bold mb-1" data-target="12">0</h3>
+                    <p class="stat-label text-muted mb-0" data-translate="stations-covered">Stations Covered</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.home-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    border-radius: 20px !important;
+    overflow: hidden;
+    height: 100%;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%) !important;
+    border: 1px solid #e9ecef !important;
+    cursor: pointer;
+}
+
+.home-card:hover {
+    transform: translateY(-15px) scale(1.02);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.2) !important;
+    background: linear-gradient(135deg, #ffffff 0%, #f1f3f4 100%) !important;
+}
+
+.home-card:hover .stat-icon {
+    transform: scale(1.1);
+    transition: transform 0.3s ease;
+}
+
+.home-card:hover .btn {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.home-card .card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 350px;
+}
+
+/* Scroll reveal animation */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.scroll-reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Statistics styling */
+.stat-card {
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    color: #2c3e50;
+    transition: color 0.3s ease;
+}
+
+.stat-card:hover .stat-number {
+    color: #007bff;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Dark mode adjustments */
+body.dark-mode .home-card {
+    background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%) !important;
+    border: 1px solid #4a5568 !important;
+}
+
+body.dark-mode .home-card h2 {
+    color: #fff !important;
+}
+
+body.dark-mode .home-card p {
+    color: #cbd5e0 !important;
+}
+
+body.dark-mode .stat-number {
+    color: #e2e8f0;
+}
+
+body.dark-mode .stat-label {
+    color: #a0aec0;
+}
+
+body.dark-mode .bg-light {
+    background-color: #2d3748 !important;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Scroll reveal animation
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('revealed');
+                
+                // Start counter animation if it's a stat number
+                if (entry.target.classList.contains('stat-number')) {
+                    animateCounter(entry.target);
+                }
+            }
+        });
+    }, observerOptions);
+
+    // Observe all scroll-reveal elements
+    document.querySelectorAll('.scroll-reveal').forEach(el => {
+        observer.observe(el);
+    });
+
+    // Observe stat numbers for counter animation
+    document.querySelectorAll('.stat-number').forEach(el => {
+        observer.observe(el);
+    });
+
+    // Counter animation function
+    function animateCounter(element) {
+        const target = parseInt(element.getAttribute('data-target'));
+        const duration = 2000; // 2 seconds
+        const step = target / (duration / 16); // 60fps
+        let current = 0;
+
+        const timer = setInterval(() => {
+            current += step;
+            if (current >= target) {
+                current = target;
+                clearInterval(timer);
+            }
+            element.textContent = Math.floor(current).toLocaleString();
+        }, 16);
+    }
+});
+</script>

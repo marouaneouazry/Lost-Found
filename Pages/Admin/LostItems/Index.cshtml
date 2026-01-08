@@ -1,0 +1,55 @@
+﻿@page
+@model projet_dotnet.Pages.Admin.LostItems.IndexModel
+@{
+    ViewData["Title"] = "Lost Items";
+}
+
+<h2>Lost Items</h2>
+
+<p>
+    <a class="btn btn-primary" asp-page="Create">Add New Lost Item</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>User</th>
+            <th>Date Lost</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.LostItems)
+{
+        <tr>
+            <td>@item.Title</td>
+            <td>@item.Description</td>
+            <td>@item.User?.FullName</td>
+            <td>@item.LostDate.ToShortDateString()</td>
+            <td class="d-flex gap-2">
+
+                <!-- ✅ PUBLIC DETAILS PAGE -->
+                <a class="btn btn-sm btn-info"
+                   asp-page="/LostItems/Details"
+                   asp-route-id="@item.LostItemID">
+                    Details
+                </a>
+
+                <a class="btn btn-sm btn-warning"
+                   asp-page="Edit"
+                   asp-route-id="@item.LostItemID">
+                    Edit
+                </a>
+
+                <a class="btn btn-sm btn-danger"
+                   asp-page="Delete"
+                   asp-route-id="@item.LostItemID">
+                    Delete
+                </a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

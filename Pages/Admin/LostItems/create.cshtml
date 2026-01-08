@@ -1,0 +1,59 @@
+@page
+@model projet_dotnet.Pages.Admin.LostItems.CreateModel
+@{
+    ViewData["Title"] = "Add Lost Item";
+}
+
+<h2>Add Lost Item</h2>
+
+<form method="post" enctype="multipart/form-data">
+
+    <div class="mb-3">
+        <label asp-for="LostItem.Title" class="form-label"></label>
+        <input asp-for="LostItem.Title" class="form-control" />
+        <span asp-validation-for="LostItem.Title" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="LostItem.Location" class="form-label"></label>
+        <input asp-for="LostItem.Location" class="form-control" />
+        <span asp-validation-for="LostItem.Location" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="LostItem.Description" class="form-label"></label>
+        <textarea asp-for="LostItem.Description" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="LostItem.UserId" class="form-label">User ID</label>
+        <input asp-for="LostItem.UserId" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="LostItem.LostDate" class="form-label"></label>
+        <input asp-for="LostItem.LostDate" type="date" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="LostItem.TrainId" class="form-label">Train ID</label>
+        <input asp-for="LostItem.TrainId" class="form-control" />
+    </div>
+
+    <!-- ? IMAGE UPLOAD -->
+    <div class="mb-3">
+        <label class="form-label">Images</label>
+        <input type="file"
+               name="Images"
+               multiple
+               accept="image/*"
+               class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Save</button>
+    <a asp-page="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,34 @@
+@page "{id:int}"
+@model projet_dotnet.Pages.Admin.FoundItems.EditModel
+@{
+    ViewData["Title"] = "Edit Found Item";
+}
+
+<h2>Edit Found Item</h2>
+
+<form method="post">
+    <input type="hidden" asp-for="FoundItem.FoundItemID" />
+
+    <div class="form-group">
+        <label asp-for="FoundItem.Title"></label>
+        <input asp-for="FoundItem.Title" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="FoundItem.Description"></label>
+        <textarea asp-for="FoundItem.Description" class="form-control"></textarea>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="FoundItem.UserId"></label>
+        <input asp-for="FoundItem.UserId" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="FoundItem.FoundDate"></label>
+        <input asp-for="FoundItem.FoundDate" type="date" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Save</button>
+    <a class="btn btn-secondary" asp-page="Index">Cancel</a>
+</form>

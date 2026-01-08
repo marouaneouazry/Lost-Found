@@ -1,0 +1,104 @@
+@page
+@model projet_dotnet.Pages.LostItems.IndexModel
+@{
+    ViewData["Title"] = "Lost Items";
+}
+
+<!-- Page Hero Section -->
+<section class="hero text-center text-white py-4">
+    <div class="container">
+        <h1 class="display-5 fw-bold" data-translate="lost-items">Lost Items</h1>
+        <p class="lead" data-translate="lost-items-desc">Browse through reported lost items</p>
+    </div>
+</section>
+
+<!-- Lost Items Content -->
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-12">
+            <div class="card shadow-lg border-0">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="fw-bold mb-0" data-translate="reported-lost-items">Reported Lost Items</h2>
+                        <a asp-page="Create" class="btn btn-primary rounded-pill">
+                            <i class="fas fa-plus me-2"></i><span data-translate="report-new-lost">Report New Lost Item</span>
+                        </a>
+                    </div>
+
+                    @if (Model.LostItems != null && Model.LostItems.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th data-translate="title">Title</th>
+                                        <th data-translate="location">Location</th>
+                                        <th data-translate="date">Date</th>
+                                        <th data-translate="train">Train</th>
+                                        <th data-translate="actions">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.LostItems)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="bg-danger bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                                        <span class="text-danger">🔍</span>
+                                                    </div>
+                                                    <div>
+                                                        <strong>@item.Title</strong>
+                                                        @if (!string.IsNullOrEmpty(item.Description))
+                                                        {
+                                                            <br><small class="text-muted">@(item.Description.Length > 100 ? item.Description.Substring(0, 100) + "..." : item.Description)</small>
+                                                        }
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-light text-dark">
+                                                    <i class="fas fa-map-marker-alt me-1"></i>@item.Location
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-info text-white">
+                                                    <i class="fas fa-calendar me-1"></i>@item.LostDate.ToShortDateString()
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-secondary text-white">
+                                                    <i class="fas fa-train me-1"></i>@item.Train?.TrainNumber
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <div class="btn-group" role="group">
+                                                    <a class="btn btn-sm btn-outline-primary rounded-pill" asp-page="Details" asp-route-id="@item.LostItemID">
+                                                        <i class="fas fa-eye me-1"></i><span data-translate="details">Details</span>
+                                                    </a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-5">
+                            <div class="bg-light rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                <span class="fs-1 text-muted">🔍</span>
+                            </div>
+                            <h4 class="text-muted" data-translate="no-lost-items">No lost items reported yet</h4>
+                            <p class="text-muted mb-4" data-translate="be-first">Be the first to report a lost item</p>
+                            <a asp-page="Create" class="btn btn-primary rounded-pill">
+                                <i class="fas fa-plus me-2"></i><span data-translate="report-lost-item">Report Lost Item</span>
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

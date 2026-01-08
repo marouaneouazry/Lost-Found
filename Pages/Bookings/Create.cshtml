@@ -1,0 +1,18 @@
+@page
+@model projet_dotnet.Pages.Bookings.CreateModel
+
+<h2>Demande de récupération</h2>
+
+<p>
+    Vous êtes sur le point de demander l'objet :
+    <strong>@Model.FoundItem.Title</strong>
+</p>
+
+<form method="post">
+    <input type="hidden" name="foundItemId" value="@Model.FoundItem.FoundItemID" />
+    <button type="submit" class="btn btn-success">
+        Confirmer la demande
+    </button>
+</form>
+
+<a asp-page="/FoundItems/Index" class="btn btn-secondary mt-3">Annuler</a>

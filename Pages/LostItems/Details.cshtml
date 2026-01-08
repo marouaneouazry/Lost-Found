@@ -1,0 +1,129 @@
+@page
+@model projet_dotnet.Pages.LostItems.DetailsModel
+@{
+    ViewData["Title"] = "Lost Item Details";
+}
+
+<!-- Page Hero Section -->
+<section class="hero text-center text-white py-4">
+    <div class="container">
+        <h1 class="display-5 fw-bold" data-translate="lost-item-details">Lost Item Details</h1>
+        <p class="lead" data-translate="lost-item-details-desc">View detailed information about this lost item</p>
+    </div>
+</section>
+
+<!-- Lost Item Details Content -->
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-12">
+            <div class="card shadow-lg border-0">
+                <div class="card-body p-5">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="d-flex align-items-center mb-4">
+                                <div class="bg-danger bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center me-3" style="width: 60px; height: 60px;">
+                                    <span class="fs-2 text-danger">??</span>
+                                </div>
+                                <div>
+                                    <h2 class="fw-bold mb-1">@Model.LostItem.Title</h2>
+                                    <span class="badge bg-warning text-dark">
+                                        <i class="fas fa-exclamation-triangle me-1"></i><span data-translate="status-lost">Lost</span>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <h5 class="text-muted" data-translate="location">Location</h5>
+                                        <p class="mb-0">
+                                            <i class="fas fa-map-marker-alt text-danger me-2"></i>@Model.LostItem.Location
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <h5 class="text-muted" data-translate="date-lost">Date Lost</h5>
+                                        <p class="mb-0">
+                                            <i class="fas fa-calendar text-danger me-2"></i>@Model.LostItem.LostDate.ToShortDateString()
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <h5 class="text-muted" data-translate="train">Train</h5>
+                                        <p class="mb-0">
+                                            <i class="fas fa-train text-danger me-2"></i>@Model.LostItem.Train?.TrainNumber (@Model.LostItem.Train?.DepartureCity ? @Model.LostItem.Train?.ArrivalCity)
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <h5 class="text-muted" data-translate="status">Status</h5>
+                                        <p class="mb-0">
+                                            <span class="badge bg-warning text-dark">@Model.LostItem.Status</span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <h5 class="text-muted" data-translate="description">Description</h5>
+                                <p class="card-text">@Model.LostItem.Description</p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h5 class="card-title" data-translate="actions">Actions</h5>
+                                    <div class="d-grid gap-2">
+                                        <a asp-page="Index" class="btn btn-outline-secondary rounded-pill">
+                                            <i class="fas fa-arrow-left me-2"></i><span data-translate="back-to-list">Back to List</span>
+                                        </a>
+                                        @if (User.Identity.IsAuthenticated)
+                                        {
+                                            <a asp-page="/FoundItems/Create" class="btn btn-success rounded-pill">
+                                                <i class="fas fa-plus me-2"></i><span data-translate="report-found-item">Report Found Item</span>
+                                            </a>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Images Section -->
+                    @if (Model.LostItem.Images != null && Model.LostItem.Images.Any())
+                    {
+                        <div class="mt-5">
+                            <h4 class="mb-3" data-translate="images">Images</h4>
+                            <div class="row">
+                                @foreach (var img in Model.LostItem.Images)
+                                {
+                                    <div class="col-md-3 mb-3">
+                                        <div class="card">
+                                            <img src="@img.ImageUrl" class="card-img-top" style="height: 200px; object-fit: cover;" alt="Lost item image" />
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="mt-5">
+                            <div class="text-center py-4 bg-light rounded">
+                                <span class="fs-1 text-muted">??</span>
+                                <p class="text-muted mt-2" data-translate="no-images">No images available</p>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
