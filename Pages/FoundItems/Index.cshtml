@@ -54,7 +54,7 @@
                                             <td>
                                                 <div class="d-flex align-items-center">
                                                     <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
-                                                        <span class="text-success">🎁</span>
+                                                        <span class="text-success">📦</span>
                                                     </div>
                                                     <div>
                                                         <strong>@item.Title</strong>
@@ -90,7 +90,7 @@
                                                     <a class="btn btn-sm btn-outline-primary rounded-pill" asp-page="Details" asp-route-id="@item.FoundItemID">
                                                         <i class="fas fa-eye me-1"></i><span data-translate="details">Details</span>
                                                     </a>
-                                                    @if (User.Identity.IsAuthenticated && item.Status == "Available")
+                                                    @if (User.Identity.IsAuthenticated && item.Status == "Available" && !Model.UserClaimedItemIds.Contains(item.FoundItemID))
                                                     {
                                                         <form method="post" asp-page-handler="Claim" asp-route-id="@item.FoundItemID" style="display: inline;">
                                                             <button type="submit" class="btn btn-sm btn-success rounded-pill ms-1">
@@ -110,7 +110,7 @@
                     {
                         <div class="text-center py-5">
                             <div class="bg-light rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
-                                <span class="fs-1 text-muted">🎁</span>
+                                <span class="fs-1 text-muted">📦</span>
                             </div>
                             <h4 class="text-muted" data-translate="no-found-items">No found items reported yet</h4>
                             <p class="text-muted mb-4" data-translate="be-first-found">Be the first to report a found item</p>

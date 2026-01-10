@@ -47,7 +47,9 @@ namespace projet_dotnet.Pages.Bookings
             _context.Bookings.Add(booking);
             await _context.SaveChangesAsync();
 
-            return RedirectToPage("MyBookings");
+            // Add success message and redirect to My Claims page
+            TempData["Success"] = "Your claim has been submitted successfully! Please wait for admin approval.";
+            return RedirectToPage("Index");
         }
     }
 }

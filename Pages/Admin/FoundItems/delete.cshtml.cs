@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.EntityFrameworkCore;
 using projet_dotnet.Models;
 using projet_dotnet.Database;
 
@@ -32,10 +33,18 @@ namespace projet_dotnet.Pages.Admin.FoundItems
         public async Task<IActionResult> OnPostAsync()
         {
             var item = await _context.FoundItems
-                .FindAsync(FoundItem.FoundItemID);
+                .Include(f => f.Images)
+                .FirstOrDefaultAsync(f => f.FoundItemID == FoundItem.FoundItemID);
 
             if (item != null)
             {
+                // First delete all related images
+                if (item.Images != null && item.Images.Any())
+                {
+                    _context.ItemImages.RemoveRange(item.Images);
+                }
+                
+                // Then delete the found item
                 _context.FoundItems.Remove(item);
                 await _context.SaveChangesAsync();
             }

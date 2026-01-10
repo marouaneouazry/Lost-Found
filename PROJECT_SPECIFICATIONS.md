@@ -52,7 +52,7 @@ A comprehensive web-based lost and found management system for the Morocco Railw
 - FoundItems
 - Bookings (Claims)
 - Trains
-- Stations
+
 ```
 
 ### **Key Features**

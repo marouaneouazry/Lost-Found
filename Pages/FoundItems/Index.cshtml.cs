@@ -23,13 +23,26 @@ namespace projet_dotnet.Pages.FoundItems
         }
 
         public IList<FoundItem> FoundItems { get; set; } = new List<FoundItem>();
+        
+        public List<int> UserClaimedItemIds { get; set; } = new List<int>();
 
         public async Task OnGetAsync()
         {
+            var user = await _userManager.GetUserAsync(User);
+            
             FoundItems = await _context.FoundItems
                 .Include(f => f.Train)
                 .OrderByDescending(f => f.FoundDate)
                 .ToListAsync();
+
+            // Get user's claimed items to hide claim buttons
+            if (user != null)
+            {
+                UserClaimedItemIds = await _context.Bookings
+                    .Where(b => b.UserId == user.Id)
+                    .Select(b => b.FoundItemID)
+                    .ToListAsync();
+            }
         }
 
         public async Task<IActionResult> OnPostClaimAsync(int id)
@@ -70,7 +83,7 @@ namespace projet_dotnet.Pages.FoundItems
             // ? Success message
             TempData["Message"] = "? Claim sent. Please wait for approval.";
 
-            return RedirectToPage();
+            return RedirectToPage("/Bookings/Index");
         }
     }
 }

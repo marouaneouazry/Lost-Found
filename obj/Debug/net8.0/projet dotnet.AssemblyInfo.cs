@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("projet dotnet")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5531b6bce165083c337140a0f298b3150f87dbf7")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+76e1b33467b76a1aafe961b6ee24680786e372f8")]
 [assembly: System.Reflection.AssemblyProductAttribute("projet dotnet")]
 [assembly: System.Reflection.AssemblyTitleAttribute("projet dotnet")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

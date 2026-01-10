@@ -1,65 +1,326 @@
 ﻿@page
 @model projet_dotnet.Pages.FoundItems.DetailsModel
+@{
+    ViewData["Title"] = "Item Details";
+}
 
-<h2>@Model.FoundItem.Title</h2>
+<div class="container">
+    <div class="row">
+        <!-- Left Side - Images -->
+        <div class="col-lg-6 mb-4">
+            <div class="card border-0 shadow">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-images me-2"></i>
+                        <span data-translate="images">Images</span>
+                        @if (Model.FoundItem.Images != null && Model.FoundItem.Images.Any())
+                        {
+                            <span class="badge bg-secondary ms-2">@Model.FoundItem.Images.Count</span>
+                        }
+                    </h5>
+                </div>
+                <div class="card-body p-3">
+                    @if (Model.FoundItem.Images != null && Model.FoundItem.Images.Any())
+                    {
+                        <div class="row g-2">
+                            @foreach (var img in Model.FoundItem.Images)
+                            {
+                                <div class="col-6 mb-3">
+                                    <div class="image-container position-relative overflow-hidden rounded">
+                                        <img src="@img.ImageUrl"
+                                             class="img-fluid image-hover"
+                                             style="cursor: pointer;"
+                                             alt="Found item image"
+                                             data-bs-toggle="modal"
+                                             data-bs-target="#imageModal"
+                                             data-image="@img.ImageUrl" />
+                                        <div class="image-overlay">
+                                            <i class="fas fa-search-plus"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-4">
+                            <div class="bg-light rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                <span class="fs-1 text-muted">📷</span>
+                            </div>
+                            <p class="text-muted" data-translate="no-images">No images available</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
 
-<ul class="list-group mb-4">
-    <li class="list-group-item"><strong>Lieu:</strong> @Model.FoundItem.Location</li>
-    <li class="list-group-item"><strong>Date:</strong> @Model.FoundItem.FoundDate.ToShortDateString()</li>
-    <li class="list-group-item"><strong>Train:</strong> @Model.FoundItem.Train?.TrainNumber</li>
-    <li class="list-group-item"><strong>Description:</strong> @Model.FoundItem.Description</li>
-    <li class="list-group-item"><strong>Status:</strong> @Model.FoundItem.Status</li>
-</ul>
+        <!-- Right Side - Content -->
+        <div class="col-lg-6 mb-4">
+            <!-- Title and Status -->
+            <div class="card border-0 shadow mb-4">
+                <div class="card-body">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <h3 class="fw-bold mb-0">@Model.FoundItem.Title</h3>
+                        <span class="badge @(Model.FoundItem.Status == "Available" ? "bg-success" : "bg-warning") text-white fs-6">
+                            @Model.FoundItem.Status
+                        </span>
+                    </div>
+                    
+                    <!-- Description -->
+                    <div class="mb-4">
+                        <h6 class="text-muted mb-2" data-translate="description">Description</h6>
+                        <div class="p-3 bg-light rounded">
+                            @Model.FoundItem.Description
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-<!-- ✅ IMAGES -->
-@if (Model.FoundItem.Images != null && Model.FoundItem.Images.Any())
-{
-<h4>Images</h4>
+            <!-- Information Card -->
+            <div class="card border-0 shadow mb-4">
+                <div class="card-header bg-white">
+                    <h6 class="mb-0">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <span data-translate="information">Information</span>
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                    <span class="fs-4 text-primary">📍</span>
+                                </div>
+                                <div>
+                                    <small class="text-muted d-block" data-translate="location">Location</small>
+                                    <strong>@Model.FoundItem.Location</strong>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-12">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-info bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                    <span class="fs-4 text-info">📅</span>
+                                </div>
+                                <div>
+                                    <small class="text-muted d-block" data-translate="found-date">Found Date</small>
+                                    <strong>@Model.FoundItem.FoundDate.ToString("MMM dd, yyyy")</strong>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-12">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-warning bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                    <span class="fs-4 text-warning">🚂</span>
+                                </div>
+                                <div>
+                                    <small class="text-muted d-block" data-translate="train">Train</small>
+                                    <strong>@Model.FoundItem.Train?.TrainNumber</strong>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-12">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                    <span class="fs-4 text-success">🚉</span>
+                                </div>
+                                <div>
+                                    <small class="text-muted d-block" data-translate="departure-station">Departure Station</small>
+                                    <strong>@Model.FoundItem.Train?.DepartureCity</strong>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-12">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-danger bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                    <span class="fs-4 text-danger">🏁</span>
+                                </div>
+                                <div>
+                                    <small class="text-muted d-block" data-translate="arrival-station">Arrival Station</small>
+                                    <strong>@Model.FoundItem.Train?.ArrivalCity</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-<div class="row">
-    @foreach (var img in Model.FoundItem.Images)
-        {
-    <div class="col-md-3 mb-3">
-        <img src="@img.ImageUrl"
-             class="img-fluid rounded border img-thumbnail clickable-image"
-             style="max-height:200px; object-fit:cover; cursor:pointer;"
-             alt="Found item image"
-             data-bs-toggle="modal"
-             data-bs-target="#imageModal"
-             data-image="@img.ImageUrl" />
+            <!-- Actions Card -->
+            <div class="card border-0 shadow">
+                <div class="card-header bg-primary text-white">
+                    <h6 class="mb-0">
+                        <i class="fas fa-cog me-2"></i>
+                        <span data-translate="actions">Actions</span>
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        @if (User.Identity.IsAuthenticated && Model.FoundItem.Status == "Available" && !Model.UserClaimed)
+                        {
+                            <a href="/Bookings/Create?foundItemId=@Model.FoundItem.FoundItemID" 
+                               class="btn btn-success w-100">
+                                <i class="fas fa-hand-holding me-2"></i>
+                                <span data-translate="claim-item">Claim This Item</span>
+                            </a>
+                        }
+                        else if (Model.UserClaimed)
+                        {
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle me-2"></i>
+                                <span data-translate="already-claimed">You have already claimed this item</span>
+                            </div>
+                        }
+                        else if (Model.FoundItem.Status != "Available")
+                        {
+                            <div class="alert alert-warning">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                <span data-translate="item-not-available">This item is not available for claiming</span>
+                            </div>
+                        }
+                        
+                        <a asp-page="Index" class="btn btn-outline-secondary w-100">
+                            <i class="fas fa-arrow-left me-2"></i>
+                            <span data-translate="back-to-list">Back to List</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
-        }
 </div>
-}
-else
-{
-<p class="text-muted">No images available.</p>
-}
 
-<a asp-page="Index" class="btn btn-secondary mt-3">Retour</a>
-
-<!-- ✅ IMAGE MODAL -->
+<!-- Image Modal -->
 <div class="modal fade" id="imageModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
         <div class="modal-content">
-            <div class="modal-body p-0">
+            <div class="modal-header">
+                <h5 class="modal-title" data-translate="image-preview">Image Preview</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-0 text-center">
                 <img id="modalImage"
                      src=""
-                     class="img-fluid w-100"
+                     style="max-width: 100%; max-height: 90vh; object-fit: contain;"
                      alt="Large preview" />
             </div>
         </div>
     </div>
 </div>
 
+<style>
+.card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border-radius: 15px;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+.image-hover {
+    transition: transform 0.3s ease;
+}
+
+.image-hover:hover {
+    transform: scale(1.2);
+    z-index: 10;
+    position: relative;
+}
+
+.image-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    color: white;
+    font-size: 1.5rem;
+}
+
+.image-container:hover .image-overlay {
+    opacity: 1;
+}
+
+.badge {
+    font-size: 0.75rem;
+    padding: 0.5em 0.75em;
+}
+
+.alert {
+    border-radius: 10px;
+    border: none;
+}
+
+.btn {
+    border-radius: 10px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.d-grid > * {
+    display: block;
+}
+</style>
+
 @section Scripts {
     <script>
-        const imageModal = document.getElementById('imageModal');
-        imageModal.addEventListener('show.bs.modal', function (event) {
-            const img = event.relatedTarget;
-            const imageUrl = img.getAttribute('data-image');
-            const modalImg = document.getElementById('modalImage');
-            modalImg.src = imageUrl;
+        // Simple approach - use Bootstrap's built-in modal functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Debug: Check if Bootstrap is available
+            if (typeof bootstrap === 'undefined') {
+                console.error('Bootstrap is not loaded!');
+                return;
+            }
+            
+            // Debug: Check if modal exists
+            const modal = document.getElementById('imageModal');
+            if (!modal) {
+                console.error('Modal not found!');
+                return;
+            }
+            
+            console.log('Bootstrap and modal found, setting up image clicks...');
+            
+            // Add click handlers to images
+            document.querySelectorAll('img[data-image]').forEach(function(img, index) {
+                console.log('Setting up image', index + 1, img.src);
+                img.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const imageUrl = this.getAttribute('data-image');
+                    console.log('Image clicked:', imageUrl);
+                    
+                    // Update modal image
+                    const modalImg = document.getElementById('modalImage');
+                    modalImg.src = imageUrl;
+                    
+                    // Show modal using Bootstrap
+                    const modalInstance = bootstrap.Modal.getInstance(modal) || new bootstrap.Modal(modal);
+                    modalInstance.show();
+                });
+            });
         });
     </script>
 }

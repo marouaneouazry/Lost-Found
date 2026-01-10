@@ -138,6 +138,16 @@
                     </a>
                 </li>
 
+                <!-- My Claims (only for authenticated users) -->
+                @if (User.Identity != null && User.Identity.IsAuthenticated)
+                {
+                <li class="nav-item">
+                    <a class="btn btn-sm btn-outline-success rounded-circle p-2" asp-page="/Bookings/Index" title="My Claims">
+                        📦
+                    </a>
+                </li>
+                }
+
                 @if (User.Identity != null && User.Identity.IsAuthenticated)
                 {
                     <!-- LOGGED IN -->
@@ -487,6 +497,46 @@
                 'demo-step3': 'Reclaim',
                 'demo-step3-desc': 'Get your item back',
                 'learn-more': 'Learn How It Works',
+                // My Claims page
+                'my-claims-title': 'My Claims',
+                'my-claims-subtitle': 'Track and manage your item claims',
+                'total-claims': 'Total Claims',
+                'pending-claims': 'Pending',
+                'approved-claims': 'Approved',
+                'your-claims': 'Your Claims',
+                'refresh': 'Refresh',
+                'item-details': 'Item Details',
+                'claim-date': 'Claim Date',
+                'status': 'Status',
+                'actions': 'Actions',
+                'view': 'View',
+                'cancel': 'Cancel',
+                'status-pending': 'Pending',
+                'status-approved': 'Approved',
+                'status-rejected': 'Rejected',
+                'status-unknown': 'Unknown',
+                'no-claims-title': 'No Claims Yet',
+                'no-claims-desc': 'You haven\'t made any claims yet. Browse found items and claim what belongs to you.',
+                'browse-found-items': 'Browse Found Items',
+                'confirm-cancel': 'Are you sure you want to cancel this claim?',
+                'success': 'Success!',
+                // Item Details page
+                'item-details': 'Item Details',
+                'item-details-subtitle': 'Complete information about this found item',
+                'location': 'Location',
+                'found-date': 'Found Date',
+                'train': 'Train',
+                'departure-station': 'Departure Station',
+                'arrival-station': 'Arrival Station',
+                'description': 'Description',
+                'images': 'Images',
+                'image-preview': 'Image Preview',
+                'showing-images': 'Showing',
+                'of': 'of',
+                'claim-item': 'Claim This Item',
+                'already-claimed': 'You have already claimed this item',
+                'item-not-available': 'This item is not available for claiming',
+                'back-to-list': 'Back to List',
                 // Account Manage pages
                 'profile': 'Profile',
                 'profile-desc': 'Manage your account information and preferences',
@@ -499,7 +549,8 @@
                 'save': 'Save',
                 'save-changes': 'Save Changes',
                 'full-name': 'Full Name',
-                'phone': 'Phone'
+                'phone': 'Phone',
+                'my-claims': 'My Claims'
             },
             fr: {
                 'login': 'Connexion',
@@ -661,6 +712,46 @@
                 'demo-step3': 'Récupérer',
                 'demo-step3-desc': 'Récupérez votre objet',
                 'learn-more': 'Apprendre Comment Ça Marche',
+                // My Claims page
+                'my-claims-title': 'Mes Réclamations',
+                'my-claims-subtitle': 'Suivez et gérez vos réclamations d\'objets',
+                'total-claims': 'Total des Réclamations',
+                'pending-claims': 'En Attente',
+                'approved-claims': 'Approuvées',
+                'your-claims': 'Vos Réclamations',
+                'refresh': 'Actualiser',
+                'item-details': 'Détails de l\'Objet',
+                'claim-date': 'Date de Réclamation',
+                'status': 'Statut',
+                'actions': 'Actions',
+                'view': 'Voir',
+                'cancel': 'Annuler',
+                'status-pending': 'En Attente',
+                'status-approved': 'Approuvée',
+                'status-rejected': 'Rejetée',
+                'status-unknown': 'Inconnu',
+                'no-claims-title': 'Aucune Réclamation',
+                'no-claims-desc': 'Vous n\'avez pas encore fait de réclamations. Parcourez les objets trouvés et réclamez ce qui vous appartient.',
+                'browse-found-items': 'Parcourir les Objets Trouvés',
+                'confirm-cancel': 'Êtes-vous sûr de vouloir annuler cette réclamation ?',
+                'success': 'Succès!',
+                // Item Details page
+                'item-details': 'Détails de l\'Objet',
+                'item-details-subtitle': 'Informations complètes sur cet objet trouvé',
+                'location': 'Lieu',
+                'found-date': 'Date de Découverte',
+                'train': 'Train',
+                'departure-station': 'Gare de Départ',
+                'arrival-station': 'Gare d\'Arrivée',
+                'description': 'Description',
+                'images': 'Images',
+                'image-preview': 'Aperçu de l\'Image',
+                'showing-images': 'Affichage',
+                'of': 'de',
+                'claim-item': 'Réclamer cet Objet',
+                'already-claimed': 'Vous avez déjà réclamé cet objet',
+                'item-not-available': 'Cet objet n\'est pas disponible pour réclamation',
+                'back-to-list': 'Retour à la Liste',
                 // Account Manage pages
                 'profile': 'Profil',
                 'profile-desc': 'Gérez vos informations et préférences de compte',
@@ -673,7 +764,8 @@
                 'save': 'Enregistrer',
                 'save-changes': 'Enregistrer les Modifications',
                 'full-name': 'Nom Complet',
-                'phone': 'Téléphone'
+                'phone': 'Téléphone',
+                'my-claims': 'Mes Réclamations'
             },
             ar: {
                 'login': 'تسجيل الدخول',
@@ -835,6 +927,46 @@
                 'demo-step3': 'استعادة',
                 'demo-step3-desc': 'استرجع عنصرك',
                 'learn-more': 'تعرف على كيفية العمل',
+                // My Claims page
+                'my-claims-title': 'مطالباتي',
+                'my-claims-subtitle': 'تتبع وإدارة مطالبات العناصر الخاصة بك',
+                'total-claims': 'إجمالي المطالبات',
+                'pending-claims': 'في الانتظار',
+                'approved-claims': 'موافق عليها',
+                'your-claims': 'مطالباتك',
+                'refresh': 'تحديث',
+                'item-details': 'تفاصيل العنصر',
+                'claim-date': 'تاريخ المطالبة',
+                'status': 'الحالة',
+                'actions': 'الإجراءات',
+                'view': 'عرض',
+                'cancel': 'إلغاء',
+                'status-pending': 'في الانتظار',
+                'status-approved': 'موافق عليها',
+                'status-rejected': 'مرفوضة',
+                'status-unknown': 'غير معروف',
+                'no-claims-title': 'لا توجد مطالبات',
+                'no-claims-desc': 'لم تقم بأي مطالبات بعد. تصفح العناصر الموجودة واطلب ما يخصك.',
+                'browse-found-items': 'تصفح العناصر الموجودة',
+                'confirm-cancel': 'هل أنت متأكد من إلغاء هذه المطالبة؟',
+                'success': 'نجاح!',
+                // Item Details page
+                'item-details': 'تفاصيل العنصر',
+                'item-details-subtitle': 'معلومات كاملة حول هذا العنصر الموجود',
+                'location': 'الموقع',
+                'found-date': 'تاريخ العثور',
+                'train': 'القطار',
+                'departure-station': 'محطة المغادرة',
+                'arrival-station': 'محطة الوصول',
+                'description': 'الوصف',
+                'images': 'الصور',
+                'image-preview': 'معاينة الصورة',
+                'showing-images': 'عرض',
+                'of': 'من',
+                'claim-item': 'المطالبة بهذا العنصر',
+                'already-claimed': 'لقد قمت بالفعل بالمطالبة بهذا العنصر',
+                'item-not-available': 'هذا العنصر غير متاح للمطالبة',
+                'back-to-list': 'العودة إلى القائمة',
                 // Account Manage pages
                 'profile': 'الملف الشخصي',
                 'profile-desc': 'إدارة معلومات وتفضيلات حسابك',
@@ -847,7 +979,8 @@
                 'save': 'حفظ',
                 'save-changes': 'حفظ التغييرات',
                 'full-name': 'الاسم الكامل',
-                'phone': 'الهاتف'
+                'phone': 'الهاتف',
+                'my-claims': 'مطالباتي'
             }
         };
 
