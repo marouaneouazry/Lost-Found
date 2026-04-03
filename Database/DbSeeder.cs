@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using projet_dotnet.Models;
 
 namespace projet_dotnet.Database
@@ -10,6 +11,7 @@ namespace projet_dotnet.Database
         {
             var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
             var userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
+            var configuration = services.GetRequiredService<IConfiguration>();
 
             string[] roles = { "Admin", "User" };
 
@@ -21,8 +23,8 @@ namespace projet_dotnet.Database
                 }
             }
 
-            string adminEmail = "admin@train.com";
-            string adminPassword = "Admin123!";
+            string adminEmail = configuration["AdminSettings:AdminEmail"] ?? "admin@train.com";
+            string adminPassword = configuration["AdminSettings:AdminPassword"] ?? "Admin123!";
 
             var adminUser = await userManager.FindByEmailAsync(adminEmail);
 
